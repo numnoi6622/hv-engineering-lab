@@ -1,0 +1,8 @@
+# Ignore raw source documents and unrelated subfolder
+*.docx
+*.pdf
+Gemini_Generated_Image_*.jpeg
+dc-circuit-lab/
+node_modules/
+.DS_Store
+Thumbs.db
