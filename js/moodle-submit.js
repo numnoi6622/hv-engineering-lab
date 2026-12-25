@@ -11,18 +11,18 @@ window.HVLab.MoodleSubmit = (function () {
 
   // Exact Assignment URLs per lab (updated once Moodle assignments are created)
   const ASSIGNMENTS = {
-    lab1:  { title: 'ใบงานที่ 1: การสร้างและวัดแรงดันสูงกระแสสลับ', url: COURSE_URL },
-    lab2:  { title: 'ใบงานที่ 2: การสร้างและวัดแรงดันสูงกระแสสลับ - แกปทรงกลม (IEC 60052)', url: COURSE_URL },
-    lab3:  { title: 'ใบงานที่ 3: ลักษณะสนามไฟฟ้าต่อแรงดันเบรกดาวน์ (FEM Simulation)', url: COURSE_URL },
-    lab4:  { title: 'ใบงานที่ 4: การฉนวน (Insulation Screen)', url: COURSE_URL },
-    lab5:  { title: 'ใบงานที่ 5: คุณสมบัติทางไฟฟ้าและการทดสอบลูกถ้วยฉนวน (2D/3D/เสมือนจริง)', url: COURSE_URL },
-    lab6:  { title: 'ใบงานที่ 6: การสร้างและวัดแรงดันสูงกระแสตรง (HVDC)', url: COURSE_URL },
-    lab7:  { title: 'ใบงานที่ 7: การสร้างและวัดแรงดันสูงกระแสตรงด้วยออสซิลโลสโคป', url: COURSE_URL },
-    lab8:  { title: 'ใบงานที่ 8: การสร้างและวัดแรงดันสูงอิมพัลส์ (1.2/50 µs)', url: COURSE_URL },
-    lab9:  { title: 'ใบงานที่ 9: การวัดแรงดันอิมพัลส์ฟ้าผ่ารูปคลื่นตัด (Impulse Chopper)', url: COURSE_URL },
-    lab10: { title: 'ใบงานที่ 10: อิมพัลส์ขั้วลบและ Trigger ทรงกลม (Trigatron)', url: COURSE_URL },
-    lab11: { title: 'ใบงานที่ 11: การหาค่าแรงดันวาบไฟตามผิวอิมพัลส์วิกฤติ 50% (U50%)', url: COURSE_URL },
-    lab12: { title: 'ใบงานที่ 12: การวัดความต้านทานดิน (Ground Resistance)', url: COURSE_URL },
+    lab1:  { title: 'ใบงานที่ 1: การสร้างและวัดแรงดันสูงกระแสสลับ', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11864' },
+    lab2:  { title: 'ใบงานที่ 2: การสร้างและวัดแรงดันสูงกระแสสลับ - แกปทรงกลม (IEC 60052)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11865' },
+    lab3:  { title: 'ใบงานที่ 3: ลักษณะสนามไฟฟ้าต่อแรงดันเบรกดาวน์ (FEM Simulation)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11866' },
+    lab4:  { title: 'ใบงานที่ 4: การฉนวน (Insulation Screen)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11867' },
+    lab5:  { title: 'ใบงานที่ 5: คุณสมบัติทางไฟฟ้าและการทดสอบลูกถ้วยฉนวน (2D/3D/เสมือนจริง)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11868' },
+    lab6:  { title: 'ใบงานที่ 6: การสร้างและวัดแรงดันสูงกระแสตรง (HVDC)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11869' },
+    lab7:  { title: 'ใบงานที่ 7: การสร้างและวัดแรงดันสูงกระแสตรงด้วยออสซิลโลสโคป', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11870' },
+    lab8:  { title: 'ใบงานที่ 8: การสร้างและวัดแรงดันสูงอิมพัลส์ (1.2/50 µs)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11871' },
+    lab9:  { title: 'ใบงานที่ 9: การวัดแรงดันอิมพัลส์ฟ้าผ่ารูปคลื่นตัด (Impulse Chopper)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11872' },
+    lab10: { title: 'ใบงานที่ 10: อิมพัลส์ขั้วลบและ Trigger ทรงกลม (Trigatron)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11873' },
+    lab11: { title: 'ใบงานที่ 11: การหาค่าแรงดันวาบไฟตามผิวอิมพัลส์วิกฤติ 50% (U50%)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11874' },
+    lab12: { title: 'ใบงานที่ 12: การวัดความต้านทานดิน (Ground Resistance)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11875' },
   };
 
   function buildModal() {
