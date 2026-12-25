@@ -88,6 +88,7 @@
           <li><a href="#l2-sec-equipment"><span class="nav-dot">4</span>วงจร &amp; อุปกรณ์ (MF 15)</a></li>
           <li><a href="#l2-sec-reference"><span class="nav-dot">★</span>อ้างอิง IEC 60052 &amp; กราฟความชื้น</a></li>
           <li><a href="#l2-sec-env"><span class="nav-dot" id="l2_dot_env">5</span>สภาวะบรรยากาศ &amp; เช็คลิสต์</a></li>
+          <li><a href="#l2-sec-sim"><span class="nav-dot">⚡</span>จำลองแกปทรงกลม (IEC 60052)</a></li>
           <li><a href="#l2-sec-results"><span class="nav-dot" id="l2_dot_table">6</span>ตารางบันทึกผล 6.1 &amp; 6.2</a></li>
           <li><a href="#l2-sec-conclusion"><span class="nav-dot" id="l2_dot_conclusion">7</span>สรุปและวิเคราะห์ผล</a></li>
           <li><a href="#l2-sec-questions"><span class="nav-dot" id="l2_dot_questions">8</span>คำถามท้ายการทดลอง</a></li>
@@ -1277,6 +1278,52 @@
           </section>
 
           <!-- L2 Section 6: Results Tables 6.1 (10 Trials) & 6.2 (Official D=15cm Sheet) -->
+          <!-- L2 INTERACTIVE SPHERE GAP FLASHOVER SIMULATOR -->
+          <section class="lab-card sim-card no-print" id="l2-sec-sim">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="section-num" style="background:var(--gold-400);color:var(--navy-950);">⚡</span>
+                <div>
+                  <h2>จำลองการทดสอบแรงดันเบรกดาวน์ด้วยแกปทรงกลม (IEC 60052 Simulator)</h2>
+                  <p class="card-sub">ดึงค่าบรรยากาศ (t, b, RH) จากข้อ 5 มาคำนวณ δ, k<sub>d</sub> และแรงดันเบรกดาวน์อัตโนมัติ พร้อมประกายไฟและเสียงจริง</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="l2s_btnReset" style="background:#1e293b;color:#cbd5e1;border-color:#475569;">↺ รีเซ็ตแรงดัน (0 kV)</button>
+                <button type="button" class="btn btn-sm btn-danger" id="l2s_btnRamp">⚡ AUTO RAMP (เพิ่มจนเบรกดาวน์)</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="fem-layout">
+                <div class="fem-controls">
+                  <div class="fem-ctrl-row">
+                    <label><span>ขนาดทรงกลม (D)</span></label>
+                    <select id="l2s_diamSel" class="select" style="width:100%;">
+                      <option value="d10">10 cm (IEC 60052)</option>
+                      <option value="d12_5">12.5 cm (IEC 60052)</option>
+                      <option value="d15" selected>15 cm (ชุดทดลอง RMUTL)</option>
+                      <option value="d25">25 cm (IEC 60052)</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row"><label><span>ระยะแกปทรงกลม (d)</span><code id="l2s_gapVal">2.0 cm</code></label><input type="range" id="l2s_gapSlider" class="regulator-slider" min="0.2" max="6.0" step="0.2" value="2.0"></div>
+                  <div class="fem-ctrl-row"><label><span>แรงดันทดสอบ AC Peak</span><code id="l2s_uPeakVal">0.0 kV</code></label><input type="range" id="l2s_voltSlider" class="regulator-slider" min="0" max="180" step="1" value="0"></div>
+                  <div class="fem-metrics">
+                    <div class="fem-metric-box"><small>U<sub>rms</sub></small><strong id="l2s_uRmsVal">0.0 kV</strong></div>
+                    <div class="fem-metric-box"><small>U<sub>bn</sub> มาตรฐาน</small><strong id="l2s_uStdVal">59.0 kV</strong></div>
+                    <div class="fem-metric-box"><small>k<sub>d</sub></small><strong id="l2s_kdVal">—</strong></div>
+                  </div>
+                  <div class="fem-metrics" style="grid-template-columns:1fr;margin-top:6px;">
+                    <div class="fem-metric-box"><small>แรงดันเบรกดาวน์แก้ค่าแล้ว (U<sub>bn</sub> × k<sub>d</sub>)</small><strong id="l2s_uCorrVal">—</strong></div>
+                  </div>
+                  <div class="fem-status-pill" id="l2s_statusBadge">พร้อมทดสอบ</div>
+                </div>
+                <div class="fem-canvas-wrap">
+                  <canvas id="l2_simCanvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section class="lab-card" id="l2-sec-results">
             <div class="card-header">
               <div class="card-title-wrap">
@@ -3824,9 +3871,10 @@
   <script src="js/chart.js?v=13"></script>
   <script src="js/simulator.js?v=13"></script>
   <script src="js/app.js?v=13"></script>
-  <script src="js/lab2-data.js?v=13"></script>
-  <script src="js/lab2-charts.js?v=13"></script>
-  <script src="js/lab2-app.js?v=13"></script>
+  <script src="js/lab2-data.js?v=25"></script>
+  <script src="js/lab2-charts.js?v=25"></script>
+  <script src="js/lab2-sim.js?v=25"></script>
+  <script src="js/lab2-app.js?v=25"></script>
   <script src="js/lab3-data.js?v=13"></script>
   <script src="js/lab3-fem-sim.js?v=13"></script>
   <script src="js/lab3-app.js?v=13"></script>

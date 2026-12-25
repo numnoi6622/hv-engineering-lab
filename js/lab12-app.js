@@ -122,6 +122,7 @@ window.HVLab.Lab12App = (function () {
     const progLbl = document.getElementById('progressLabelText');
     if (progLbl) progLbl.textContent = `ความคืบหน้าใบงานที่ ${labNum}`;
 
+    if (labId === 'lab2' && window.HVLab.Lab2Sim) setTimeout(() => window.HVLab.Lab2Sim.render(), 40);
     if (labId === 'lab8' && window.HVLab.Lab8Sim) setTimeout(() => window.HVLab.Lab8Sim.render(), 40);
     if (labId === 'lab9' && window.HVLab.Lab9Sim) setTimeout(() => window.HVLab.Lab9Sim.render(), 40);
     if (labId === 'lab10' && window.HVLab.Lab10Sim) setTimeout(() => window.HVLab.Lab10Sim.render(), 40);

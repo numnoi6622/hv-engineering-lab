@@ -8,6 +8,7 @@
 (function () {
   const TARGETS = [
     { id: 'simRegSlider', unit: 'V', fine: 1, coarse: 10 },
+    { id: 'l2s_voltSlider', unit: 'kV', fine: 1, coarse: 10 },
     { id: 'fem_voltSlider', unit: 'kV', fine: 1, coarse: 10 },
     { id: 'l4s_voltSlider', unit: 'kV', fine: 1, coarse: 10 },
     { id: 'l5s_voltSlider', unit: 'kV', fine: 1, coarse: 5 },
