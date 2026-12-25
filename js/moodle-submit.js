@@ -50,10 +50,18 @@ window.HVLab.MoodleSubmit = (function () {
             <button type="button" class="btn btn-primary btn-sm" id="hvMdlBtnPdf">🖨️ Save PDF</button>
           </div>
 
+          <div class="moodle-step-card">
+            <div>
+              <strong>ขั้นตอนที่ 2: ดาวน์โหลดข้อมูล (ตัวเลือก)</strong>
+              <small>สำหรับแนบไฟล์ตารางผลการทดลองเพิ่มเติม</small>
+            </div>
+            <button type="button" class="btn btn-sm" id="hvMdlBtnCsv">📊 JSON/CSV</button>
+          </div>
+
           <div class="moodle-step-card" style="border-color:#fdba74;background:#fff7ed;">
             <div>
-              <strong>ขั้นตอนที่ 2: อัปโหลดไฟล์ PDF ใน Moodle</strong>
-              <small>เปิดหน้าส่งงาน Assignment ของใบงานนี้โดยตรง</small>
+              <strong>ขั้นตอนที่ 3: อัปโหลดไฟล์ใน Moodle</strong>
+              <small>เปิดหน้า Assignment ของใบงานนี้โดยตรง</small>
             </div>
             <a id="hvMdlLink" href="${COURSE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-moodle btn-sm">เปิด Moodle ↗</a>
           </div>
@@ -70,6 +78,20 @@ window.HVLab.MoodleSubmit = (function () {
     document.getElementById('hvMdlCloseBtn').addEventListener('click', close);
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
     document.getElementById('hvMdlBtnPdf').addEventListener('click', () => window.print());
+    document.getElementById('hvMdlBtnCsv').addEventListener('click', () => {
+      const labId = window.HVLab.activeLab || 'lab1';
+      if (labId === 'lab5' && document.getElementById('l5s_btnExportCsv')) {
+        document.getElementById('l5s_btnExportCsv').click();
+        return;
+      }
+      const raw = localStorage.getItem(`rmutl_engee121_${labId}_v1`) || '{}';
+      const blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ENGEE121_${labId}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
   }
 
   function openModal() {
