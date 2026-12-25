@@ -121,6 +121,11 @@ window.HVLab.Lab12App = (function () {
     if (tocTitle) tocTitle.textContent = `สารบัญใบงานที่ ${labNum}`;
     const progLbl = document.getElementById('progressLabelText');
     if (progLbl) progLbl.textContent = `ความคืบหน้าใบงานที่ ${labNum}`;
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('lab', labId);
+      window.history.replaceState({}, '', u.toString());
+    } catch (_) {}
 
     if (labId === 'lab2' && window.HVLab.Lab2Sim) setTimeout(() => window.HVLab.Lab2Sim.render(), 40);
     if (labId === 'lab8' && window.HVLab.Lab8Sim) setTimeout(() => window.HVLab.Lab8Sim.render(), 40);
@@ -158,6 +163,14 @@ window.HVLab.Lab12App = (function () {
       btn.parentNode.replaceChild(clone, btn);
       clone.addEventListener('click', () => switchToLab(clone.dataset.switchLab));
     });
+
+    // Honor ?lab=labX URL query parameter (for direct links from Moodle!)
+    try {
+      const requested = new URLSearchParams(window.location.search).get('lab');
+      if (requested && /^lab([1-9]|1[0-2])$/.test(requested)) {
+        switchToLab(requested);
+      }
+    } catch (_) {}
   }
 
   function init() {
