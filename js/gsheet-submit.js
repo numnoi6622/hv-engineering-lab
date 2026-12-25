@@ -9,7 +9,7 @@ window.HVLab = window.HVLab || {};
 
 window.HVLab.GSheetSubmit = (function () {
   // ใส่ Google Apps Script Web App URL ของอาจารย์ที่นี่ (เมื่อ Deploy Code.gs แล้ว)
-  const DEFAULT_ENDPOINT = '';
+  const DEFAULT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbweNQ011EWcd4fdatjJOoAEWo6LsVqYw8fIQAFrJdxIFgLk1TmqkU7IhwqKhjxo8erBFw/exec';
   const ENDPOINT_KEY = 'rmutl_engee121_gsheet_url';
   const HISTORY_KEY = 'rmutl_engee121_submit_history';
 
