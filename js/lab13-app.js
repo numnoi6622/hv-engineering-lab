@@ -207,7 +207,39 @@ window.HVLab.Lab13App = (function () {
     setTimeout(wireUnifiedCatalogAndTabs, 190);
   }
 
-  return { init, addRecord, switchToLab, updateProgress };
+  function loadDemoData() {
+    state.records = [
+      { mode: 'TOV', probe: 'Bus D', unKv: '115', peakPu: '1.63', peakKv: '153.3', note: 'SLG Fault (เฟสดี) — แรงดัน 50 Hz คงตัวนาน' },
+      { mode: 'SOV', probe: 'Bus E', unKv: '115', peakPu: '2.48', peakKv: '232.9', note: 'Energizing line ไม่มี PIR, Trapped +0.5 p.u.' },
+      { mode: 'SOV', probe: 'Bus E', unKv: '115', peakPu: '1.68', peakKv: '157.7', note: 'Energizing line เปิดใช้ PIR ลดแรงดันเกินลง 32%' },
+      { mode: 'LOV', probe: 'Bus D', unKv: '115', peakPu: '4.12', peakKv: '386.8', note: 'ฟ้าผ่า 20 kA ไม่มี ZnO Arrester (อันตรายสูง)' },
+      { mode: 'LOV', probe: 'Bus D', unKv: '115', peakPu: '2.20', peakKv: '206.6', note: 'ฟ้าผ่า 20 kA เปิดใช้ ZnO Arrester (Clamp 2.2 p.u.)' },
+      { mode: 'TW', probe: 'Bus E', unKv: '115', peakPu: '2.00', peakKv: '187.8', note: 'Open Circuit (Z₂=∞), ρ=+1.00, τ=2.00' },
+      { mode: 'TW', probe: 'Bus D', unKv: '115', peakPu: '1.00', peakKv: '93.9', note: 'Matched Load (Z₂=Z₁=400 Ω), ρ=0.00, ไม่มีการสะท้อน' },
+      { mode: 'TW', probe: 'Bus E', unKv: '115', peakPu: '0.22', peakKv: '20.9', note: 'ต่อสายเคเบิล (Z₂=50 Ω), ρ=−0.78, τ=0.22' },
+    ];
+    state.answers = [
+      'TOV เกิดที่ 50 Hz ระยะเวลานาน (0.1 s–หลายวินาที) ขนาด 1.2–1.73 p.u., SOV เกิดจากการสับสวิตช์ (20 µs–20 ms) ขนาด 1.8–3.5 p.u., ส่วน LOV เกิดจากฟ้าผ่าเร็วมาก (1.2/50 µs) แต่มีขนาดสูงสุดได้ถึง 4–10+ p.u.',
+      'ประจุตกค้าง (Trapped charge) ทำให้ผลต่างแรงดันขณะเบรกเกอร์ปิดสูงขึ้นเป็นเกือบ 2 เท่า จึงเกิดแรงดันเกินสูงขึ้น ตัวต้านทาน PIR ช่วยจำกัดกระแสอัดประจุและหน่วงการสั่นพ้องก่อนหน้าสัมผัสหลักปิดสนิท',
+      'เมื่อ Z₂=∞ (ปลายเปิด) ρ=+1, τ=2 คลื่นสะท้อนบวกแรงดันขึ้นเป็น 2 เท่า; เมื่อ Z₂=0 (ลัดวงจร) ρ=−1 คลื่นสะท้อนกลับเฟสหักล้างแรงดัน; เมื่อ Z₂=Z₁ (Matched) ρ=0 คลื่นส่งผ่านทั้งหมดไม่เกิดการสะท้อน',
+      'ZnO Surge Arrester มีสมบัติความต้านทานไม่เชิงเส้น เมื่อแรงดันฟ้าผ่าหรือคลื่นสะท้อนเกินระดับเริ่มนำกระแส จะคายกระแสลงดินและตัดยอดแรงดัน (Clamp) ให้ต่ำกว่าระดับ BIL ของหม้อแปลงกำลัง',
+    ];
+    state.conclusion = 'จากการจำลองระบบไฟฟ้ากำลัง 115 kV ทั้ง 4 กรณี พบว่าแรงดันเกินแบบ TOV ส่งผลด้านความร้อนและฉนวนต่อเนื่อง, SOV ควบคุมได้ด้วย PIR, LOV มีขนาดสูงและชันมากต้องป้องกันด้วย ZnO Arrester ที่ Bus D ส่วนคลื่นจร (Travelling Wave) เกิดการสะท้อนรุนแรงที่สุดเมื่อปลายสายเปิด (ρ=+1, แรงดันเพิ่มเป็น 2 เท่า) และไม่มีการสะท้อนเมื่อโหลดจับคู่อิมพีแดนซ์ (Z₂=Z₁)';
+
+    renderRecords();
+    renderQuestions();
+    const concl = document.getElementById('l13_inputConclusion');
+    if (concl) concl.value = state.conclusion;
+    saveState();
+    const toast = document.getElementById('toastBox');
+    if (toast) {
+      toast.textContent = '✨ ใส่ข้อมูลตัวอย่างใบงานที่ 13 ครบทั้งตาราง คำถาม และสรุปผลแล้ว';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  }
+
+  return { init, addRecord, loadDemoData, switchToLab, updateProgress };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
