@@ -779,7 +779,9 @@ body {
 #l10_simCanvas,
 #l11_simCanvas,
 #l12_simCanvas,
-#l13_simCanvas {
+#l13_simCanvas,
+#l14_simCanvas,
+#l15_simCanvas {
   width: 100%;
   height: 340px;
   display: block;

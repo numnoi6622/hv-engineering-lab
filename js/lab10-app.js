@@ -230,7 +230,33 @@ window.HVLab.Lab10App = (function () {
     setTimeout(wireUnifiedCatalogAndTabs, 90);
   }
 
-  return { init, switchToLab, updateProgress };
+  function loadDemoData() {
+    state.part1 = [
+      { no: 1, gap: 1, vin: '70', dsm: '31.2', dgm: '30.5', dstm: '31.0', ich: '0.012', idis: '0.085' },
+      { no: 2, gap: 1, vin: '72', dsm: '32.0', dgm: '31.1', dstm: '31.8', ich: '0.012', idis: '0.088' },
+      { no: 3, gap: 1, vin: '69', dsm: '30.8', dgm: '30.0', dstm: '30.6', ich: '0.011', idis: '0.082' },
+      { no: 4, gap: 2, vin: '132', dsm: '58.4', dgm: '57.2', dstm: '58.1', ich: '0.018', idis: '0.140' },
+      { no: 5, gap: 2, vin: '135', dsm: '59.8', dgm: '58.5', dstm: '59.4', ich: '0.019', idis: '0.145' },
+      { no: 6, gap: 2, vin: '130', dsm: '57.6', dgm: '56.4', dstm: '57.2', ich: '0.018', idis: '0.138' },
+      { no: 7, gap: 3, vin: '188', dsm: '84.5', dgm: '82.1', dstm: '84.0', ich: '0.025', idis: '0.205' },
+      { no: 8, gap: 3, vin: '192', dsm: '86.2', dgm: '83.9', dstm: '85.8', ich: '0.026', idis: '0.212' },
+      { no: 9, gap: 3, vin: '186', dsm: '83.8', dgm: '81.5', dstm: '83.2', ich: '0.025', idis: '0.201' },
+    ];
+    state.part2 = state.part1.map((r) => Object.assign({}, r, { dstm: (parseFloat(r.dstm) * 1.01).toFixed(1) }));
+    state.checkedSteps = [...LAB10.stepsPart1.map((s) => s.id), ...LAB10.stepsPart2.map((s) => s.id)];
+    state.conclusion = 'จากการสร้างและวัดแรงดันสูงอิมพัลส์ขั้วลบ (−1.2/50 µs) พบว่าค่าเฉลี่ย DSTM ที่ระยะแกป 1, 2, 3 cm มีความเสถียรสูงเมื่อใช้งานร่วมกับชุด TU Trigger Sphere (Trigatron) ผ่านสาย Optical Fiber เพราะลดค่า Jitter ของการจุดชนวนได้ดีกว่าแบบ Self-Breakdown';
+    renderChecklist('l10_checklistPart1', LAB10.stepsPart1);
+    renderChecklist('l10_checklistPart2', LAB10.stepsPart2);
+    renderTrialTable('l10_part1Body', state.part1, 'part1');
+    renderTrialTable('l10_part2Body', state.part2, 'part2');
+    updatePart1Avg();
+    const c = document.getElementById('l10_inputConclusion'); if (c) c.value = state.conclusion;
+    saveState();
+    const toast = document.getElementById('toastBox');
+    if (toast) { toast.textContent = '✨ ใส่ข้อมูลตัวอย่างใบงานที่ 10 แล้ว'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+  }
+
+  return { init, loadDemoData, switchToLab, updateProgress };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {

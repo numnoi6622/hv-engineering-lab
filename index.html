@@ -71,6 +71,14 @@
             <span>แลป 13</span>
             <small>Overvoltage</small>
           </button>
+          <button type="button" class="side-lab-tab" data-switch-lab="lab14">
+            <span>แลป 14</span>
+            <small>Solid Diel.</small>
+          </button>
+          <button type="button" class="side-lab-tab" data-switch-lab="lab15">
+            <span>แลป 15</span>
+            <small>Ins. Coord.</small>
+          </button>
         </div>
 
         <div class="nav-group-label" id="tocGroupTitle">สารบัญใบงานที่ 1</div>
@@ -197,6 +205,19 @@
           <li><a href="#l13-sec-questions"><span class="nav-dot">3</span>คำถามวิเคราะห์ &amp; สรุปผล</a></li>
         </ul>
 
+        <ul class="section-nav" id="tocLab14" style="display:none;">
+          <li><a href="#l14-sec-theory"><span class="nav-dot">1</span>วัสดุฉนวน &amp; กลไกเบรกดาวน์</a></li>
+          <li><a href="#l14-sec-sim"><span class="nav-dot">⚡</span>จำลองฉนวนของแข็ง (IEC 60243-1)</a></li>
+          <li><a href="#l14-sec-results"><span class="nav-dot">2</span>ตารางบันทึกผล E_bd = V_bd/d</a></li>
+          <li><a href="#l14-sec-questions"><span class="nav-dot">3</span>คำถามวิเคราะห์ &amp; สรุปผล</a></li>
+        </ul>
+
+        <ul class="section-nav" id="tocLab15" style="display:none;">
+          <li><a href="#l15-sec-flow"><span class="nav-dot">1</span>ผังงานออกแบบ &amp; ใบงานเชื่อมโยง</a></li>
+          <li><a href="#l15-sec-sim"><span class="nav-dot">⚡</span>จำลอง 22 kV Coordination</a></li>
+          <li><a href="#l15-sec-questions"><span class="nav-dot">2</span>คำถามวิเคราะห์ &amp; สรุปผล</a></li>
+        </ul>
+
         <div class="nav-group-label">
           <span>รายการใบงานทั้งหมด</span>
           <span id="labCatalogCount">2 / 10</span>
@@ -230,6 +251,8 @@
             <button type="button" class="top-lab-btn" data-switch-lab="lab11">11</button>
             <button type="button" class="top-lab-btn" data-switch-lab="lab12">12</button>
             <button type="button" class="top-lab-btn" data-switch-lab="lab13">13</button>
+            <button type="button" class="top-lab-btn" data-switch-lab="lab14">14</button>
+            <button type="button" class="top-lab-btn" data-switch-lab="lab15">15</button>
           </div>
           <div class="progress-widget">
             <div class="progress-meta">
@@ -4053,6 +4076,246 @@
             </div>
           </section>
         </div> <!-- /#lab13View -->
+
+        <!-- ==================== LAB 14 VIEW (BREAKDOWN IN SOLID DIELECTRICS) ==================== -->
+        <div class="lab-view" id="lab14View" style="display:none;">
+          <section class="hero-card">
+            <div class="hero-eyebrow">ENGEE 121 • Experiment No. 14 • IEC 60243-1 &amp; IEC 60156</div>
+            <h1>การเบรกดาวน์ในฉนวนของแข็ง (Breakdown in Solid Dielectrics)</h1>
+            <p class="hero-subtitle">ศึกษาวัสดุ PVC, XLPE, Epoxy Resin, Acrylic และ Transformer Pressboard พร้อมวิเคราะห์ E<sub>bd</sub> = V<sub>bd</sub> / d และกลไกการเจาะทะลุ</p>
+            <div class="hero-meta">
+              <span class="meta-pill">สมการหลัก: <strong>E<sub>bd</sub> = V<sub>bd</sub> / d (kV/mm)</strong></span>
+              <span class="meta-pill">มาตรฐาน: <strong>IEC 60243-1 (Solid) • IEC 60156 (Liquid)</strong></span>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l14-sec-theory">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">1</span><div><h2>สมบัติวัสดุฉนวนของแข็งและกลไกการเกิดเบรกดาวน์</h2></div></div></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+                <div class="table-scroll">
+                  <table class="lab-data-table" style="min-width:0;"><thead><tr><th>วัสดุฉนวน</th><th>E<sub>bd</sub> โดยประมาณ</th><th>การใช้งาน / คุณสมบัติ</th></tr></thead><tbody id="l14_matBody"></tbody></table>
+                </div>
+                <div class="table-scroll">
+                  <table class="lab-data-table" style="min-width:0;"><thead><tr><th>กลไกเบรกดาวน์</th><th>คำอธิบาย</th></tr></thead><tbody id="l14_mechBody"></tbody></table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- L14 INTERACTIVE SOLID DIELECTRIC SIMULATOR -->
+          <section class="lab-card sim-card no-print" id="l14-sec-sim">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="section-num" style="background:var(--gold-400);color:var(--navy-950);">⚡</span>
+                <div>
+                  <h2>จำลองการเจาะทะลุฉนวนของแข็ง (IEC 60243-1 Simulator)</h2>
+                  <p class="card-sub">เลือกวัสดุ กลไก ความหนา และอุณหภูมิ แล้วกด <b>ทดสอบเบรกดาวน์</b> เพื่อดูช่องทางการเจาะทะลุและกราฟ V<sub>bd</sub> vs d</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="l14s_btnReset" style="background:#1e293b;color:#cbd5e1;border-color:#475569;">↺ ชิ้นงานใหม่</button>
+                <button type="button" class="btn btn-sm btn-primary" id="l14s_btnRecord">+ บันทึกผลลงตาราง</button>
+                <button type="button" class="btn btn-sm btn-danger" id="l14s_btnTest">⚡ ทดสอบเบรกดาวน์!</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="fem-layout">
+                <div class="fem-controls">
+                  <div class="fem-ctrl-row">
+                    <label><span>วัสดุฉนวน</span></label>
+                    <select id="l14s_matSel" class="select" style="width:100%;">
+                      <option value="pvc">PVC (Polyvinyl Chloride)</option>
+                      <option value="xlpe" selected>XLPE (Cross-linked Polyethylene)</option>
+                      <option value="epoxy">Epoxy Resin</option>
+                      <option value="acrylic">Acrylic (PMMA)</option>
+                      <option value="pressboard">Transformer Pressboard (ชุบน้ำมัน)</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row">
+                    <label><span>กลไกเบรกดาวน์</span></label>
+                    <select id="l14s_mechSel" class="select" style="width:100%;">
+                      <option value="intrinsic">Intrinsic Breakdown</option>
+                      <option value="thermal">Thermal Breakdown</option>
+                      <option value="treeing" selected>Electrical Treeing</option>
+                      <option value="tracking">Surface Tracking</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row"><label><span>ความหนาชิ้นงาน (d)</span><code id="l14s_dVal">1.5 mm</code></label><input type="range" id="l14s_dSlider" class="regulator-slider" min="0.2" max="5.0" step="0.1" value="1.5"></div>
+                  <div class="fem-ctrl-row"><label><span>อุณหภูมิทดสอบ</span><code id="l14s_tVal">25 °C</code></label><input type="range" id="l14s_tSlider" class="regulator-slider" min="20" max="110" step="5" value="25"></div>
+                  <div class="fem-metrics">
+                    <div class="fem-metric-box"><small>V<sub>bd</sub></small><strong id="l14s_vbdVal">—</strong></div>
+                    <div class="fem-metric-box"><small>E<sub>bd</sub> = V<sub>bd</sub>/d</small><strong id="l14s_ebdVal">—</strong></div>
+                    <div class="fem-metric-box"><small>V ที่ป้อน</small><strong id="l14s_vAppVal">0.0 kV</strong></div>
+                  </div>
+                  <div class="fem-status-pill" id="l14s_statusBadge">พร้อมทดสอบ</div>
+                </div>
+                <div class="fem-canvas-wrap">
+                  <canvas id="l14_simCanvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l14-sec-results">
+            <div class="card-header">
+              <div class="card-title-wrap"><span class="section-num">2</span><div><h2>ตารางบันทึกผลการทดลอง (E<sub>bd</sub> = V<sub>bd</sub> / d)</h2></div></div>
+              <button type="button" class="btn btn-sm no-print" id="l14_btnClear">ล้างตาราง</button>
+            </div>
+            <div class="card-body">
+              <div class="table-scroll">
+                <table class="lab-data-table" style="min-width:740px;">
+                  <thead><tr><th>#</th><th>วัสดุ</th><th>d (mm)</th><th>V<sub>bd</sub> (kV)</th><th>E<sub>bd</sub> (kV/mm)</th><th>กลไก</th><th>อุณหภูมิ</th></tr></thead>
+                  <tbody id="l14_recordsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l14-sec-questions">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">3</span><div><h2>คำถามวิเคราะห์และสรุปผลการทดลอง</h2></div></div></div>
+            <div class="card-body">
+              <div id="l14_questionsWrap"></div>
+              <label style="display:block;font-weight:700;margin:14px 0 6px;color:var(--navy-900);">สรุปผลการทดลอง</label>
+              <textarea id="l14_inputConclusion" class="textarea" rows="4" placeholder="สรุปผลการวิเคราะห์ E_bd = V_bd / d และกลไกการเบรกดาวน์ในฉนวนของแข็ง..."></textarea>
+            </div>
+          </section>
+        </div> <!-- /#lab14View -->
+
+        <!-- ==================== LAB 15 VIEW (INSULATION COORDINATION) ==================== -->
+        <div class="lab-view" id="lab15View" style="display:none;">
+          <section class="hero-card">
+            <div class="hero-eyebrow">ENGEE 121 • Experiment No. 15 • IEC 60071-1:2019 &amp; IEC 60071-2:2023</div>
+            <h1>การจัดความสัมพันธ์ฉนวนในระบบไฟฟ้ากำลัง (Insulation Coordination)</h1>
+            <p class="hero-subtitle">กรณีศึกษาออกแบบการป้องกันหม้อแปลงระบบจำหน่าย 22 kV บูรณาการข้อมูลจากใบงานที่ 5, 8, 9, 11 และ 12</p>
+            <div class="hero-meta">
+              <span class="meta-pill">มาตรฐาน: <strong>IEC 60071-1:2019 • IEC 60071-2:2023</strong></span>
+              <span class="meta-pill">เกณฑ์ระยะเผื่อ: <strong>PM ≥ 20%</strong></span>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l15-sec-flow">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">1</span><div><h2>กระบวนการออกแบบการจัดความสัมพันธ์ฉนวน (22 kV Transformer)</h2><p class="card-sub">กรอบสีเขียว/แดงจะเปลี่ยนสีสดตามผลการคำนวณในแบบจำลองด้านล่าง</p></div></div></div>
+            <div class="card-body">
+              <div style="overflow-x:auto;margin-bottom:16px;">
+                <svg viewBox="0 0 880 185" style="width:100%;min-width:680px;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <marker id="l15arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                    </marker>
+                  </defs>
+                  <g font-family="IBM Plex Sans Thai, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
+                    <rect x="8" y="34" width="106" height="48" rx="10" fill="#e5f3ff" stroke="#539af8" stroke-width="1.5"/>
+                    <text x="61" y="55" fill="#004f99">ข้อมูลระบบ</text><text x="61" y="71" fill="#004f99">ไฟฟ้า 22 kV</text>
+                    <line x1="114" y1="58" x2="132" y2="58" stroke="#475569" stroke-width="1.6" marker-end="url(#l15arr)"/>
+
+                    <rect x="134" y="34" width="108" height="48" rx="10" fill="#e5f3ff" stroke="#539af8" stroke-width="1.5"/>
+                    <text x="188" y="55" fill="#004f99">วิเคราะห์</text><text x="188" y="71" fill="#004f99">แรงดันเกิน</text>
+                    <line x1="242" y1="58" x2="260" y2="58" stroke="#475569" stroke-width="1.6" marker-end="url(#l15arr)"/>
+
+                    <rect x="262" y="34" width="114" height="48" rx="10" fill="#e5f3ff" stroke="#539af8" stroke-width="1.5"/>
+                    <text x="319" y="55" fill="#004f99">ศึกษาพิกัดฉนวน</text><text x="319" y="71" fill="#004f99">อุปกรณ์ (Lab 5,11)</text>
+                    <line x1="376" y1="58" x2="394" y2="58" stroke="#475569" stroke-width="1.6" marker-end="url(#l15arr)"/>
+
+                    <rect x="396" y="34" width="124" height="48" rx="10" fill="#e5f3ff" stroke="#539af8" stroke-width="1.5"/>
+                    <text x="458" y="55" fill="#004f99">เลือกระดับป้องกัน</text><text x="458" y="71" fill="#004f99">Surge Arrester</text>
+                    <line x1="520" y1="58" x2="538" y2="58" stroke="#475569" stroke-width="1.6" marker-end="url(#l15arr)"/>
+
+                    <rect x="540" y="34" width="114" height="48" rx="10" fill="#e5f3ff" stroke="#539af8" stroke-width="1.5"/>
+                    <text x="597" y="55" fill="#004f99">กำหนดพิกัดทน</text><text x="597" y="71" fill="#004f99">แรงดัน (BIL)</text>
+                    <line x1="654" y1="58" x2="672" y2="58" stroke="#475569" stroke-width="1.6" marker-end="url(#l15arr)"/>
+
+                    <!-- Decision -->
+                    <polygon points="730,18 788,58 730,98 672,58" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+                    <text x="730" y="55" fill="#92400e" font-size="10.5">เหมาะสม</text><text x="730" y="69" fill="#92400e" font-size="10.5">หรือไม่?</text>
+
+                    <!-- OK Branch -->
+                    <line x1="788" y1="58" x2="804" y2="58" stroke="#166534" stroke-width="1.6"/>
+                    <line x1="804" y1="58" x2="804" y2="122" stroke="#166534" stroke-width="1.6" marker-end="url(#l15arr)"/>
+                    <rect id="l15_fcOk" x="742" y="124" width="124" height="44" rx="10" fill="#166534" stroke="#15803d" stroke-width="1.5"/>
+                    <text x="804" y="143" fill="#ffffff">เหมาะสม (PM≥20%)</text><text x="804" y="159" fill="#ffffff" font-size="10.5">จัดทำรายงานวิศวกรรม</text>
+
+                    <!-- Retry Branch -->
+                    <line x1="730" y1="98" x2="730" y2="146" stroke="#991b1b" stroke-width="1.6"/>
+                    <line x1="730" y1="146" x2="632" y2="146" stroke="#991b1b" stroke-width="1.6" marker-end="url(#l15arr)"/>
+                    <rect id="l15_fcFix" x="498" y="124" width="132" height="44" rx="10" fill="#e5f3ff" stroke="#dc2626" stroke-width="1.5"/>
+                    <text x="564" y="143" fill="#004f99">ต้องปรับปรุง</text><text x="564" y="159" fill="#004f99" font-size="10.5">แก้ Arrester / Lead / R_E</text>
+                    <line x1="498" y1="146" x2="458" y2="146" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+                    <line x1="458" y1="146" x2="458" y2="84" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#l15arr)"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="table-scroll">
+                <table class="lab-data-table" style="min-width:680px;"><thead><tr><th>ใบงานที่เชื่อมโยง</th><th>หัวข้อ</th><th>บทบาทในกรณีศึกษา 22 kV</th></tr></thead><tbody id="l15_linksBody"></tbody></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- L15 INTERACTIVE INSULATION COORDINATION SIMULATOR -->
+          <section class="lab-card sim-card no-print" id="l15-sec-sim">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="section-num" style="background:var(--gold-400);color:var(--navy-950);">⚡</span>
+                <div>
+                  <h2>จำลองการจัดความสัมพันธ์ฉนวนหม้อแปลง 22 kV (IEC 60071-2)</h2>
+                  <p class="card-sub">ปรับพิกัด BIL, ZnO Arrester, ความยาวสายต่อ และค่าความต้านทานดิน R<sub>E</sub> (จาก Lab 12) เพื่อตรวจสอบระยะเผื่อป้องกัน PM ≥ 20%</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="fem-layout">
+                <div class="fem-controls">
+                  <div class="fem-ctrl-row">
+                    <label><span>พิกัด BIL หม้อแปลง 22 kV</span></label>
+                    <select id="l15s_bilSel" class="select" style="width:100%;">
+                      <option value="125" selected>125 kV (มาตรฐาน 22 kV)</option>
+                      <option value="150">150 kV (ฉนวนเพิ่มพิเศษ)</option>
+                      <option value="170">170 kV (พื้นที่ฟ้าผ่าชุก)</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row">
+                    <label><span>ZnO Arrester Rated U<sub>r</sub></span></label>
+                    <select id="l15s_urSel" class="select" style="width:100%;">
+                      <option value="18">18 kV (U_pl ≈ 60 kV)</option>
+                      <option value="21" selected>21 kV (U_pl ≈ 70 kV — แนะนำ)</option>
+                      <option value="24">24 kV (U_pl ≈ 80 kV)</option>
+                      <option value="27">27 kV (U_pl ≈ 90 kV)</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row">
+                    <label><span>กระแสฟ้าผ่าออกแบบ (8/20 µs)</span></label>
+                    <select id="l15s_surgeSel" class="select" style="width:100%;">
+                      <option value="5">5 kA (ฟ้าผ่าเบา)</option>
+                      <option value="10" selected>10 kA (มาตรฐาน IEC)</option>
+                      <option value="20">20 kA (ฟ้าผ่ารุนแรง)</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row"><label><span>ความยาวสายต่อ Arrester</span><code id="l15s_leadVal">1.5 m</code></label><input type="range" id="l15s_leadSlider" class="regulator-slider" min="0.5" max="6.0" step="0.5" value="1.5"></div>
+                  <div class="fem-ctrl-row"><label><span>ความต้านทานดิน R<sub>E</sub> (Lab 12)</span><code id="l15s_reVal">4.5 Ω</code></label><input type="range" id="l15s_reSlider" class="regulator-slider" min="1" max="25" step="0.5" value="4.5"></div>
+                  <div class="fem-ctrl-row"><label><span>ลูกถ้วย U<sub>50%</sub> (Lab 11)</span><code id="l15s_u50Val">100 kV</code></label><input type="range" id="l15s_u50Slider" class="regulator-slider" min="80" max="140" step="5" value="100"></div>
+                  <div class="fem-metrics">
+                    <div class="fem-metric-box"><small>Arrester U<sub>pl</sub></small><strong id="l15s_uplVal">—</strong></div>
+                    <div class="fem-metric-box"><small>U<sub>tr</sub> ขั้วหม้อแปลง</small><strong id="l15s_utrVal">—</strong></div>
+                    <div class="fem-metric-box"><small>Margin (PM)</small><strong id="l15s_pmVal">—</strong></div>
+                  </div>
+                  <div class="fem-status-pill" id="l15s_statusBadge">กำลังคำนวณ...</div>
+                </div>
+                <div class="fem-canvas-wrap">
+                  <canvas id="l15_simCanvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l15-sec-questions">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">2</span><div><h2>คำถามวิเคราะห์และสรุปผลกรณีศึกษา</h2></div></div></div>
+            <div class="card-body">
+              <div id="l15_questionsWrap"></div>
+              <label style="display:block;font-weight:700;margin:14px 0 6px;color:var(--navy-900);">สรุปผลการออกแบบทางวิศวกรรม</label>
+              <textarea id="l15_inputConclusion" class="textarea" rows="4" placeholder="สรุปผลการออกแบบป้องกันหม้อแปลง 22 kV ตามมาตรฐาน IEC 60071-1:2019 และ IEC 60071-2:2023..."></textarea>
+            </div>
+          </section>
+        </div> <!-- /#lab15View -->
       </main>
     </div>
   </div>
@@ -4133,11 +4396,17 @@
   <script src="js/lab12-data.js?v=31"></script>
   <script src="js/lab12-sim.js?v=31"></script>
   <script src="js/lab12-app.js?v=31"></script>
-  <script src="js/lab13-data.js?v=31"></script>
-  <script src="js/lab13-sim.js?v=31"></script>
-  <script src="js/lab13-app.js?v=31"></script>
-  <script src="js/volt-stepper.js?v=31"></script>
-  <script src="js/gsheet-submit.js?v=31"></script>
-  <script src="js/moodle-submit.js?v=32"></script>
+  <script src="js/lab13-data.js?v=34"></script>
+  <script src="js/lab13-sim.js?v=34"></script>
+  <script src="js/lab13-app.js?v=34"></script>
+  <script src="js/lab14-data.js?v=34"></script>
+  <script src="js/lab14-sim.js?v=34"></script>
+  <script src="js/lab14-app.js?v=34"></script>
+  <script src="js/lab15-data.js?v=34"></script>
+  <script src="js/lab15-sim.js?v=34"></script>
+  <script src="js/lab15-app.js?v=34"></script>
+  <script src="js/volt-stepper.js?v=34"></script>
+  <script src="js/gsheet-submit.js?v=34"></script>
+  <script src="js/moodle-submit.js?v=34"></script>
 </body>
 </html>

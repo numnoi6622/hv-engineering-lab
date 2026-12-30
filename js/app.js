@@ -786,9 +786,15 @@ window.HVLab.App = (function () {
       showToast('แทรกตัวเลขสรุปจากตาราง 6.1 ลงในช่องสรุปผลแล้ว');
     });
 
-    // Topbar buttons (route to active lab: lab1 - lab13)
+    // Topbar buttons (route to active lab: lab1 - lab15)
     document.getElementById('btnDemoData').addEventListener('click', () => {
-      if (window.HVLab.activeLab === 'lab13' && window.HVLab.Lab13App && window.HVLab.Lab13App.loadDemoData) window.HVLab.Lab13App.loadDemoData();
+      if (window.HVLab.activeLab === 'lab15' && window.HVLab.Lab15App && window.HVLab.Lab15App.loadDemoData) window.HVLab.Lab15App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab14' && window.HVLab.Lab14App && window.HVLab.Lab14App.loadDemoData) window.HVLab.Lab14App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab13' && window.HVLab.Lab13App && window.HVLab.Lab13App.loadDemoData) window.HVLab.Lab13App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab12' && window.HVLab.Lab12App && window.HVLab.Lab12App.loadDemoData) window.HVLab.Lab12App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab11' && window.HVLab.Lab11App && window.HVLab.Lab11App.loadDemoData) window.HVLab.Lab11App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab10' && window.HVLab.Lab10App && window.HVLab.Lab10App.loadDemoData) window.HVLab.Lab10App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab9' && window.HVLab.Lab9App && window.HVLab.Lab9App.loadDemoData) window.HVLab.Lab9App.loadDemoData();
       else if (window.HVLab.activeLab === 'lab8') window.HVLab.Lab8App.loadDemoData();
       else if (window.HVLab.activeLab === 'lab7') window.HVLab.Lab7App.loadDemoData();
       else if (window.HVLab.activeLab === 'lab6') window.HVLab.Lab6App.loadDemoData();

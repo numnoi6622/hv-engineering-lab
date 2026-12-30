@@ -24,6 +24,8 @@ window.HVLab.MoodleSubmit = (function () {
     lab11: { title: 'ใบงานที่ 11: การหาค่าแรงดันวาบไฟตามผิวอิมพัลส์วิกฤติ 50% (U50%)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11874' },
     lab12: { title: 'ใบงานที่ 12: การวัดความต้านทานดิน (Ground Resistance)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11875' },
     lab13: { title: 'ใบงานที่ 13: การเกิดแรงดันเกินในระบบไฟฟ้ากำลัง (Overvoltages)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11882' },
+    lab14: { title: 'ใบงานที่ 14: การเบรกดาวน์ในฉนวนของแข็ง (Solid Dielectrics)', url: COURSE_URL },
+    lab15: { title: 'ใบงานที่ 15: การจัดความสัมพันธ์ฉนวน (Insulation Coordination)', url: COURSE_URL },
   };
 
   function buildModal() {

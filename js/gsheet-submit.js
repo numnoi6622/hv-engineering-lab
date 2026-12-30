@@ -27,6 +27,8 @@ window.HVLab.GSheetSubmit = (function () {
     lab11: 'rmutl_engee121_lab11_v1',
     lab12: 'rmutl_engee121_lab12_v1',
     lab13: 'rmutl_engee121_lab13_v1',
+    lab14: 'rmutl_engee121_lab14_v1',
+    lab15: 'rmutl_engee121_lab15_v1',
   };
 
   function getEndpoint() {

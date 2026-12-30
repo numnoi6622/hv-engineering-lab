@@ -19,6 +19,8 @@ window.HVLab.CATALOG = [
   { id: 'lab11', no: 11, title: 'การหาค่าแรงดันวาบไฟตามผิวอิมพัลส์วิกฤติ 50% (U50%)', en: '50% Critical Impulse Flash-Over on 22 kV Pin Insulator', status: 'active' },
   { id: 'lab12', no: 12, title: 'การวัดความต้านทานดิน', en: 'Ground Resistance Measurement', status: 'active' },
   { id: 'lab13', no: 13, title: 'การเกิดแรงดันเกินในระบบไฟฟ้ากำลัง (Overvoltages)', en: 'Overvoltages in Power Systems — TOV, SOV, LOV & Travelling Wave', status: 'active' },
+  { id: 'lab14', no: 14, title: 'การเบรกดาวน์ในฉนวนของแข็ง (Solid Dielectrics)', en: 'Breakdown in Solid Dielectrics — IEC 60243-1', status: 'active' },
+  { id: 'lab15', no: 15, title: 'การจัดความสัมพันธ์ฉนวน (Insulation Coordination)', en: 'Insulation Coordination — 22 kV Transformer (IEC 60071)', status: 'active' },
 ];
 
 window.HVLab.LAB1 = {

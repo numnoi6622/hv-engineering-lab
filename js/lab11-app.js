@@ -190,5 +190,38 @@ window.HVLab.Lab11App = (function () {
     if (window.HVLab.Lab11Sim) window.HVLab.Lab11Sim.init();
   }
 
-  return { init, recordShot, clearPolarityTable, updateProgress };
+  function loadDemoData() {
+    state.bMmHg = '745';
+    state.tempC = '28';
+    state.insType = '22 kV Pin-type Insulator (ANSI 52-1)';
+    state.neg = [
+      { no: 1, kv: '103', fn: 'F' }, { no: 2, kv: '100', fn: 'N' },
+      { no: 3, kv: '103', fn: 'F' }, { no: 4, kv: '100', fn: 'N' },
+      { no: 5, kv: '103', fn: 'F' }, { no: 6, kv: '100', fn: 'N' },
+      { no: 7, kv: '103', fn: 'N' }, { no: 8, kv: '106', fn: 'F' },
+      { no: 9, kv: '103', fn: 'F' }, { no: 10, kv: '100', fn: 'N' },
+    ];
+    state.pos = [
+      { no: 1, kv: '100', fn: 'F' }, { no: 2, kv: '97', fn: 'N' },
+      { no: 3, kv: '100', fn: 'F' }, { no: 4, kv: '97', fn: 'N' },
+      { no: 5, kv: '100', fn: 'N' }, { no: 6, kv: '103', fn: 'F' },
+      { no: 7, kv: '100', fn: 'F' }, { no: 8, kv: '97', fn: 'N' },
+      { no: 9, kv: '100', fn: 'F' }, { no: 10, kv: '97', fn: 'N' },
+    ];
+    state.checkedSteps = LAB11.steps.map((s) => s.id);
+    state.conclusion = 'จากการทดสอบ Up-and-Down 10 ครั้งต่อขั้วบนลูกถ้วยก้านตรง 22 kV (ANSI 52-1) พร้อมแก้ค่าบรรยากาศ K = (b/760)×(293/(273+t)) พบว่าค่า U50% ขั้วลบสูงกว่าขั้วบวกเล็กน้อย และใกล้เคียงค่าพิกัดมาตรฐาน 100 kV';
+    const bEl = document.getElementById('l11_inputB'); if (bEl) bEl.value = state.bMmHg;
+    const tEl = document.getElementById('l11_inputT'); if (tEl) tEl.value = state.tempC;
+    const iEl = document.getElementById('l11_inputInsType'); if (iEl) iEl.value = state.insType;
+    const cEl = document.getElementById('l11_inputConclusion'); if (cEl) cEl.value = state.conclusion;
+    renderChecklist();
+    renderTable('neg');
+    renderTable('pos');
+    updateCalcs();
+    saveState();
+    const toast = document.getElementById('toastBox');
+    if (toast) { toast.textContent = '✨ ใส่ข้อมูลตัวอย่างใบงานที่ 11 แล้ว'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+  }
+
+  return { init, recordShot, clearPolarityTable, loadDemoData, updateProgress };
 })();

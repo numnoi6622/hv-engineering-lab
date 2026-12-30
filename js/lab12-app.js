@@ -190,7 +190,20 @@ window.HVLab.Lab12App = (function () {
     setTimeout(wireUnifiedCatalogAndTabs, 140);
   }
 
-  return { init, recordMeasurement, switchToLab, updateProgress };
+  function loadDemoData() {
+    state.pole3 = '4.52';
+    state.pole2 = '6.18';
+    state.clamp1 = '4.99';
+    state.clamp2 = '4.85';
+    state.clamp3 = '5.12';
+    state.conclusion = 'ค่าความต้านทานดินของห้องปฏิบัติการไฟฟ้าแรงสูงจากวิธี 3-pole (กฎ 62%) ได้ 4.52 Ω ซึ่งต่ำกว่าเกณฑ์มาตรฐาน 5 Ω วิธี 2-pole ได้ค่าสูงกว่าเล็กน้อยเนื่องจากรวมความต้านทานสายและแท่งช่วย ส่วนวิธี Clamp-On (ETCR 2100A+) วัดได้ประมาณ 4.85–5.12 Ω ซึ่งรวมความต้านทานลูปกราวด์ (Rx + Rs)';
+    syncInputs();
+    saveState();
+    const toast = document.getElementById('toastBox');
+    if (toast) { toast.textContent = '✨ ใส่ข้อมูลตัวอย่างใบงานที่ 12 แล้ว'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+  }
+
+  return { init, recordMeasurement, loadDemoData, switchToLab, updateProgress };
 })();
 
 document.addEventListener('DOMContentLoaded', () => {

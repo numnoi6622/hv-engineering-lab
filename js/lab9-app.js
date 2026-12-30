@@ -163,5 +163,24 @@ window.HVLab.Lab9App = (function () {
     if (window.HVLab.Lab9Sim) window.HVLab.Lab9Sim.init();
   }
 
-  return { init, addSimRow, updateProgress };
+  function loadDemoData() {
+    state.rows = [
+      { supplyKv: '50.5', udcV: '0.050', udcKv: '50.0', ubKv: '46.2', tbUs: '3.40' },
+      { supplyKv: '50.5', udcV: '0.051', udcKv: '50.5', ubKv: '48.1', tbUs: '2.85' },
+      { supplyKv: '70.0', udcV: '0.070', udcKv: '70.0', ubKv: '62.4', tbUs: '1.15' },
+      { supplyKv: '90.0', udcV: '0.090', udcKv: '90.0', ubKv: '78.6', tbUs: '0.78' },
+    ];
+    state.checkedSteps = LAB9.steps.map((s) => s.id);
+    state.q1 = 'Lightning Arrester ทำหน้าที่เป็นฉนวนในสภาวะแรงดันปกติ แต่เมื่อเกิดแรงดันเกินชั่วขณะจากฟ้าผ่าหรือสวิตชิ่ง ความต้านทานจะลดลงอย่างรวดเร็วเพื่อระบายกระแสเสิร์จลงดินและจำกัดแรงดันยอดไม่ให้เกินระดับ BIL ของอุปกรณ์ป้องกัน';
+    state.conclusion = 'จากการทดลองวัดรูปคลื่นตัดอิมพัลส์ (Impulse Chopper) พบว่าเมื่อลดระยะแกปตัดคลื่น เวลาตัดคลื่น tb จะสั้นลง (จาก 3.40 µs เหลือ 0.78 µs แบบตัดหน้าคลื่น) และแรงดันตัด Ub ขึ้นกับความชันหน้าคลื่นตามลักษณะ V–t curve';
+    renderChecklist();
+    renderRows();
+    const q = document.getElementById('l9_inputQ1'); if (q) q.value = state.q1;
+    const c = document.getElementById('l9_inputConclusion'); if (c) c.value = state.conclusion;
+    saveState();
+    const toast = document.getElementById('toastBox');
+    if (toast) { toast.textContent = '✨ ใส่ข้อมูลตัวอย่างใบงานที่ 9 แล้ว'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
+  }
+
+  return { init, addSimRow, loadDemoData, updateProgress };
 })();
