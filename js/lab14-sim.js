@@ -207,17 +207,40 @@ window.HVLab.Lab14Sim = (function () {
     canvas = document.getElementById('l14_simCanvas');
     if (!canvas) return;
 
-    const matSel = document.getElementById('l14s_matSel');
-    if (matSel) matSel.addEventListener('change', (e) => { state.matId = e.target.value; state.broken = false; state.appliedKv = 0; render(); });
+    const vSl = document.getElementById('l14s_voltSlider');
+    if (vSl) {
+      vSl.addEventListener('input', (e) => {
+        state.appliedKv = Number(e.target.value);
+        const info = computeVbd();
+        if (state.appliedKv >= info.vBd && !state.broken) {
+          state.broken = true;
+          state.flashAlpha = 1.0;
+          if (window.HVLab.Audio && window.HVLab.Audio.isEnabled()) window.HVLab.Audio.playFlashoverBang();
+        } else if (state.appliedKv < info.vBd * 0.96) {
+          state.broken = false;
+        }
+        render();
+      });
+    }
 
-    const mechSel = document.getElementById('l14s_mechSel');
-    if (mechSel) mechSel.addEventListener('change', (e) => { state.mech = e.target.value; state.broken = false; state.appliedKv = 0; render(); });
+    const syncResetV = () => {
+      state.broken = false;
+      state.appliedKv = 0;
+      if (vSl) vSl.value = '0';
+      render();
+    };
 
+    document.getElementById('l14s_matSel').addEventListener('change', (e) => { state.matId = e.target.value; syncResetV(); });
+    document.getElementById('l14s_mechSel').addEventListener('change', (e) => { state.mech = e.target.value; syncResetV(); });
     document.getElementById('l14s_dSlider').addEventListener('input', (e) => { state.thickMm = Number(e.target.value); state.broken = false; render(); });
     document.getElementById('l14s_tSlider').addEventListener('input', (e) => { state.tempC = Number(e.target.value); state.broken = false; render(); });
 
-    document.getElementById('l14s_btnTest').addEventListener('click', testBreakdown);
-    document.getElementById('l14s_btnReset').addEventListener('click', () => { state.broken = false; state.appliedKv = 0; render(); });
+    document.getElementById('l14s_btnTest').addEventListener('click', () => {
+      const info = computeVbd();
+      if (vSl) vSl.value = String(Math.min(150, Math.round(info.vBd)));
+      testBreakdown();
+    });
+    document.getElementById('l14s_btnReset').addEventListener('click', syncResetV);
     document.getElementById('l14s_btnRecord').addEventListener('click', () => {
       const info = computeVbd();
       if (window.HVLab.Lab14App && window.HVLab.Lab14App.addRecord) {

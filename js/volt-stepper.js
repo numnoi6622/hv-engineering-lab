@@ -18,6 +18,7 @@
     { id: 'l10s_u0Slider', unit: 'kV', fine: 5, coarse: 10 },
     { id: 'l10s_trigSlider', unit: 'kV', fine: 0.5, coarse: 1 },
     { id: 'l11s_uSlider', unit: 'kV', fine: 1, coarse: 5 },
+    { id: 'l14s_voltSlider', unit: 'kV', fine: 1, coarse: 5 },
   ];
 
   function attachHold(btn, stepFn) {
