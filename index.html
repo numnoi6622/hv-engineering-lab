@@ -67,6 +67,10 @@
             <span>แลป 12</span>
             <small>Ground R</small>
           </button>
+          <button type="button" class="side-lab-tab" data-switch-lab="lab13">
+            <span>แลป 13</span>
+            <small>Overvoltage</small>
+          </button>
         </div>
 
         <div class="nav-group-label" id="tocGroupTitle">สารบัญใบงานที่ 1</div>
@@ -186,6 +190,13 @@
           <li><a href="#l12-sec-results"><span class="nav-dot">5</span>ตารางบันทึกผล &amp; สรุป</a></li>
         </ul>
 
+        <ul class="section-nav" id="tocLab13" style="display:none;">
+          <li><a href="#l13-sec-theory"><span class="nav-dot">1</span>เปรียบเทียบแรงดันเกิน (IEC)</a></li>
+          <li><a href="#l13-sec-sim"><span class="nav-dot">⚡</span>SLD &amp; แบบจำลอง 4 รูปแบบ</a></li>
+          <li><a href="#l13-sec-results"><span class="nav-dot">2</span>ตารางบันทึกผลการจำลอง</a></li>
+          <li><a href="#l13-sec-questions"><span class="nav-dot">3</span>คำถามวิเคราะห์ &amp; สรุปผล</a></li>
+        </ul>
+
         <div class="nav-group-label">
           <span>รายการใบงานทั้งหมด</span>
           <span id="labCatalogCount">2 / 10</span>
@@ -218,6 +229,7 @@
             <button type="button" class="top-lab-btn" data-switch-lab="lab10">10</button>
             <button type="button" class="top-lab-btn" data-switch-lab="lab11">11</button>
             <button type="button" class="top-lab-btn" data-switch-lab="lab12">12</button>
+            <button type="button" class="top-lab-btn" data-switch-lab="lab13">13</button>
           </div>
           <div class="progress-widget">
             <div class="progress-meta">
@@ -3824,6 +3836,223 @@
             </div>
           </section>
         </div> <!-- /#lab12View -->
+
+        <!-- ==================== LAB 13 VIEW (OVERVOLTAGES IN POWER SYSTEMS) ==================== -->
+        <div class="lab-view" id="lab13View" style="display:none;">
+          <section class="hero-card">
+            <div class="hero-eyebrow">ENGEE 121 • Experiment No. 13 • Overvoltages in Power Systems</div>
+            <h1>การเกิดแรงดันเกินในระบบไฟฟ้ากำลัง (Overvoltages in Power Systems)</h1>
+            <p class="hero-subtitle">ศึกษาและเปรียบเทียบ Temporary, Switching, Lightning Overvoltage และ Travelling Wave พร้อม Single Line Diagram ที่คลิกวัดรูปคลื่นได้ทุกตำแหน่ง</p>
+            <div class="hero-meta">
+              <span class="meta-pill">มาตรฐานอ้างอิง: <strong>IEC 60071-1 (Insulation Co-ordination)</strong></span>
+              <span class="meta-pill">หัวข้อจำลอง: <strong>TOV • SOV • LOV • Travelling Wave</strong></span>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l13-sec-theory">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">1</span><div><h2>ตารางเปรียบเทียบประเภทของแรงดันเกินในระบบไฟฟ้ากำลัง</h2><p class="card-sub">สรุปสาเหตุ ความถี่ ระยะเวลา ขนาดแรงดัน (p.u.) และแนวทางป้องกันตามมาตรฐาน IEC 60071-1</p></div></div></div>
+            <div class="card-body">
+              <div class="table-scroll">
+                <table class="lab-data-table" style="min-width:860px;">
+                  <thead><tr><th>ประเภท</th><th>สาเหตุหลัก</th><th>ความถี่</th><th>ระยะเวลา</th><th>ขนาดโดยทั่วไป</th><th>การป้องกัน</th></tr></thead>
+                  <tbody id="l13_compareBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- L13 INTERACTIVE SLD + 4-MODE OVERVOLTAGE SIMULATOR -->
+          <section class="lab-card sim-card no-print" id="l13-sec-sim">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="section-num" style="background:var(--gold-400);color:var(--navy-950);">⚡</span>
+                <div>
+                  <h2>Single Line Diagram &amp; แบบจำลองแรงดันเกิน 4 รูปแบบ</h2>
+                  <p class="card-sub">คลิกที่จุดวัด <b>Bus A / B / C / D / E</b> บนแผนภาพ Single Line Diagram เพื่อดูรูปคลื่นแรงดัน ณ ตำแหน่งนั้นได้ทันที</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" id="l13s_btnRecord">+ บันทึกผลลงตาราง</button>
+                <button type="button" class="btn btn-sm btn-danger" id="l13s_btnTrigger">⚡ TRIGGER EVENT!</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- Mode selector -->
+              <div class="fem-mode-tabs" style="margin-bottom:14px;flex-wrap:wrap;">
+                <button type="button" class="fem-mode-btn active" data-l13-mode="tov">1. Temporary (TOV)</button>
+                <button type="button" class="fem-mode-btn" data-l13-mode="sov">2. Switching (SOV)</button>
+                <button type="button" class="fem-mode-btn" data-l13-mode="lov">3. Lightning (LOV)</button>
+                <button type="button" class="fem-mode-btn" data-l13-mode="tw">4. Travelling Wave</button>
+              </div>
+
+              <!-- Interactive Single Line Diagram (SLD) -->
+              <div style="background:#07131a;border:1px solid #1e3a4c;border-radius:10px;padding:10px 12px 6px;margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;font-size:11.5px;color:#93c5fd;">
+                  <span><strong>Single Line Diagram (คลิกวงกลม Bus A–E เพื่อย้ายตำแหน่งหัววัด Scope)</strong></span>
+                  <span style="font-family:'JetBrains Mono',monospace;color:#fde68a;" id="l13s_probeLabel">Bus D — ด้านรับ (Junction / Arrester)</span>
+                </div>
+                <svg id="l13_sldSvg" viewBox="0 0 820 155" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Main transmission line -->
+                  <line x1="88" y1="68" x2="718" y2="68" stroke="#38bdf8" stroke-width="3.2"/>
+                  <!-- Generator / Source -->
+                  <circle cx="52" cy="68" r="24" fill="#0f2233" stroke="#dfb751" stroke-width="2.5"/>
+                  <text x="52" y="65" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">G</text>
+                  <text x="52" y="79" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-family="JetBrains Mono, monospace" id="l13s_sldUn">115 kV</text>
+                  <text x="52" y="108" text-anchor="middle" fill="#94a3b8" font-size="9.5">Source</text>
+
+                  <!-- Breaker CB -->
+                  <rect x="150" y="54" width="28" height="28" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+                  <text x="164" y="72" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">CB</text>
+
+                  <!-- Transmission line info -->
+                  <rect x="280" y="59" width="220" height="18" rx="4" fill="#0c2638" stroke="#38bdf8" stroke-width="1.2"/>
+                  <text x="390" y="71" text-anchor="middle" fill="#bae6fd" font-size="10" font-family="JetBrains Mono, monospace" id="l13s_sldLine">L=30 km • Z₁=400 Ω</text>
+
+                  <!-- Lightning Bolt Icon (LOV mode) -->
+                  <g id="l13s_boltIcon" opacity="0">
+                    <path d="M 398 10 L 386 34 L 396 34 L 384 56 L 408 28 L 396 28 Z" fill="#f87171" stroke="#fef08a" stroke-width="1.2"/>
+                    <text x="418" y="30" fill="#fca5a5" font-size="10" font-weight="700">ฟ้าผ่า!</text>
+                  </g>
+
+                  <!-- Fault Icon (TOV mode) -->
+                  <g id="l13s_faultIcon" opacity="1">
+                    <path d="M 548 68 L 548 92 L 540 92 L 556 108 L 548 108 L 548 122" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                    <text x="548" y="138" text-anchor="middle" fill="#fca5a5" font-size="9.5" font-weight="700">Fault / TOV</text>
+                  </g>
+
+                  <!-- ZnO Surge Arrester at Bus D -->
+                  <g id="l13s_arresterSvg" opacity="1">
+                    <line x1="600" y1="68" x2="600" y2="86" stroke="#34f5c5" stroke-width="2"/>
+                    <rect x="590" y="86" width="20" height="28" rx="3" fill="#06221c" stroke="#34f5c5" stroke-width="1.8"/>
+                    <text x="600" y="103" text-anchor="middle" fill="#6ee7b7" font-size="8.5" font-weight="700">LA</text>
+                    <line x1="600" y1="114" x2="600" y2="128" stroke="#64748b" stroke-width="2"/>
+                    <line x1="590" y1="128" x2="610" y2="128" stroke="#64748b" stroke-width="2"/>
+                    <text x="600" y="142" text-anchor="middle" fill="#6ee7b7" font-size="9">ZnO</text>
+                  </g>
+
+                  <!-- Load / Transformer Z2 -->
+                  <rect x="718" y="46" width="84" height="44" rx="6" fill="#172033" stroke="#94a3b8" stroke-width="2"/>
+                  <text x="760" y="65" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">Load / Tr.</text>
+                  <text x="760" y="80" text-anchor="middle" fill="#fde68a" font-size="9.5" font-family="JetBrains Mono, monospace" id="l13s_sldZ2">Z₂=2000 Ω</text>
+                  <text x="760" y="108" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="JetBrains Mono, monospace" id="l13s_sldRho">ρ=0.67 τ=1.67</text>
+
+                  <!-- Clickable Probe Nodes A–E -->
+                  <g>
+                    <circle id="l13s_node_A" cx="102" cy="68" r="13" fill="#0f2233" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="102" y="72" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700" style="pointer-events:none;fill:#e2e8f0;">A</text>
+                    <text x="102" y="44" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Bus A</text>
+                  </g>
+                  <g>
+                    <circle id="l13s_node_B" cx="222" cy="68" r="13" fill="#0f2233" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="222" y="72" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" style="pointer-events:none;">B</text>
+                    <text x="222" y="44" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Bus B</text>
+                  </g>
+                  <g>
+                    <circle id="l13s_node_C" cx="390" cy="36" r="12" fill="#0f2233" stroke="#38bdf8" stroke-width="2"/>
+                    <line x1="390" y1="48" x2="390" y2="59" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <text x="390" y="40" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" style="pointer-events:none;">C</text>
+                  </g>
+                  <g>
+                    <circle id="l13s_node_D" cx="600" cy="68" r="13" fill="#fbbf24" stroke="#fef3c7" stroke-width="3.5"/>
+                    <text x="600" y="72" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700" style="pointer-events:none;">D</text>
+                    <text x="600" y="44" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">Bus D</text>
+                  </g>
+                  <g>
+                    <circle id="l13s_node_E" cx="696" cy="68" r="13" fill="#0f2233" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="696" y="72" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700" style="pointer-events:none;">E</text>
+                    <text x="696" y="44" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Bus E</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="fem-layout">
+                <div class="fem-controls">
+                  <div class="fem-ctrl-row">
+                    <label><span>แรงดันระบบ U<sub>n</sub></span></label>
+                    <select id="l13s_unSel" class="select" style="width:100%;">
+                      <option value="22">22 kV (ระบบจำหน่าย)</option>
+                      <option value="69">69 kV (สายส่งย่อย)</option>
+                      <option value="115" selected>115 kV (สายส่งหลัก)</option>
+                      <option value="230">230 kV (สายส่งแรงสูง)</option>
+                      <option value="500">500 kV (EHV)</option>
+                    </select>
+                  </div>
+                  <div class="fem-ctrl-row"><label><span>ความยาวสายส่ง (L)</span></label><input type="range" id="l13s_lenSlider" class="regulator-slider" min="5" max="150" step="5" value="30"></div>
+                  <div class="fem-ctrl-row"><label><span>อิมพีแดนซ์สายส่ง (Z<sub>1</sub>)</span></label><input type="range" id="l13s_z1Slider" class="regulator-slider" min="250" max="500" step="25" value="400"></div>
+                  <div class="fem-ctrl-row">
+                    <label><span>ปลายสาย / โหลด (Z<sub>2</sub>)</span></label>
+                    <select id="l13s_z2Sel" class="select" style="width:100%;">
+                      <option value="99999">Open Circuit (Z₂ = ∞, ρ = +1)</option>
+                      <option value="2000" selected>หม้อแปลงกำลัง (Z₂ = 2000 Ω)</option>
+                      <option value="400">Matched Load (Z₂ = Z₁, ρ = 0)</option>
+                      <option value="50">ต่อสายเคเบิลใต้ดิน (Z₂ = 50 Ω)</option>
+                      <option value="0">Short Circuit (Z₂ = 0, ρ = −1)</option>
+                    </select>
+                  </div>
+
+                  <!-- Mode-specific controls -->
+                  <div data-l13-only="tov" class="fem-ctrl-row">
+                    <label><span>สาเหตุ TOV</span></label>
+                    <select id="l13s_faultSel" class="select" style="width:100%;">
+                      <option value="slg" selected>Single Line-to-Ground Fault (SLG)</option>
+                      <option value="load_rej">Load Rejection (ปลดโหลดกะทันหัน)</option>
+                      <option value="ferranti">Ferranti Effect (สายส่งยาวปลายเปิด)</option>
+                    </select>
+                  </div>
+
+                  <div data-l13-only="sov" style="display:none;">
+                    <div class="fem-ctrl-row"><label><span>มุมสับเบรกเกอร์ (θ)</span></label><input type="range" id="l13s_angleSlider" class="regulator-slider" min="0" max="90" step="5" value="90"></div>
+                    <div class="fem-ctrl-row"><label><span>Trapped Charge (p.u.)</span></label><input type="range" id="l13s_trappedSlider" class="regulator-slider" min="-1" max="1" step="0.1" value="0.5"></div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;margin:6px 0;cursor:pointer;">
+                      <input type="checkbox" id="l13s_pirChk"> เปิดใช้ Pre-Insertion Resistor (PIR)
+                    </label>
+                  </div>
+
+                  <div data-l13-only="lov" style="display:none;">
+                    <div class="fem-ctrl-row"><label><span>กระแสฟ้าผ่า (kA)</span></label><input type="range" id="l13s_strokeSlider" class="regulator-slider" min="5" max="60" step="5" value="20"></div>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;margin:6px 0;cursor:pointer;">
+                      <input type="checkbox" id="l13s_arresterChk" checked> เปิดใช้ ZnO Surge Arrester (Clamp 2.2 p.u.)
+                    </label>
+                  </div>
+
+                  <div class="fem-metrics">
+                    <div class="fem-metric-box"><small>Peak (p.u.)</small><strong id="l13s_peakPuVal">—</strong></div>
+                    <div class="fem-metric-box"><small>Peak (kV)</small><strong id="l13s_peakKvVal">—</strong></div>
+                    <div class="fem-metric-box"><small>ρ / τ</small><strong style="font-size:12px;"><span id="l13s_rhoVal">—</span> / <span id="l13s_tauVal">—</span></strong></div>
+                  </div>
+                  <div class="fem-status-pill" id="l13s_statusBadge">พร้อมจำลอง</div>
+                </div>
+                <div class="fem-canvas-wrap">
+                  <canvas id="l13_simCanvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l13-sec-results">
+            <div class="card-header">
+              <div class="card-title-wrap"><span class="section-num">2</span><div><h2>ตารางบันทึกผลการทดลองจากแบบจำลอง</h2></div></div>
+              <button type="button" class="btn btn-sm no-print" id="l13_btnClearRecords">ล้างตาราง</button>
+            </div>
+            <div class="card-body">
+              <div class="table-scroll">
+                <table class="lab-data-table" style="min-width:760px;">
+                  <thead><tr><th>#</th><th>โหมด</th><th>ตำแหน่งวัด</th><th>U<sub>n</sub></th><th>Peak (p.u.)</th><th>Peak (kV)</th><th>หมายเหตุ</th></tr></thead>
+                  <tbody id="l13_recordsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l13-sec-questions">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">3</span><div><h2>คำถามวิเคราะห์และสรุปผลการทดลอง</h2></div></div></div>
+            <div class="card-body">
+              <div id="l13_questionsWrap"></div>
+              <label style="display:block;font-weight:700;margin:14px 0 6px;color:var(--navy-900);">สรุปผลการทดลอง</label>
+              <textarea id="l13_inputConclusion" class="textarea" rows="4" placeholder="สรุปความแตกต่างระหว่าง TOV, SOV, LOV และ Travelling Wave..."></textarea>
+            </div>
+          </section>
+        </div> <!-- /#lab13View -->
       </main>
     </div>
   </div>
@@ -3901,11 +4130,14 @@
   <script src="js/lab11-data.js?v=23"></script>
   <script src="js/lab11-sim.js?v=23"></script>
   <script src="js/lab11-app.js?v=23"></script>
-  <script src="js/lab12-data.js?v=26"></script>
-  <script src="js/lab12-sim.js?v=26"></script>
-  <script src="js/lab12-app.js?v=26"></script>
-  <script src="js/volt-stepper.js?v=26"></script>
-  <script src="js/gsheet-submit.js?v=27"></script>
-  <script src="js/moodle-submit.js?v=30"></script>
+  <script src="js/lab12-data.js?v=31"></script>
+  <script src="js/lab12-sim.js?v=31"></script>
+  <script src="js/lab12-app.js?v=31"></script>
+  <script src="js/lab13-data.js?v=31"></script>
+  <script src="js/lab13-sim.js?v=31"></script>
+  <script src="js/lab13-app.js?v=31"></script>
+  <script src="js/volt-stepper.js?v=31"></script>
+  <script src="js/gsheet-submit.js?v=31"></script>
+  <script src="js/moodle-submit.js?v=31"></script>
 </body>
 </html>

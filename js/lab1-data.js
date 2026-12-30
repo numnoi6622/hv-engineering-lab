@@ -18,6 +18,7 @@ window.HVLab.CATALOG = [
   { id: 'lab10', no: 10, title: 'การสร้างและวัดแรงดันสูงอิมพัลส์ (ขั้วลบ) และ Trigger ทรงกลม', en: 'Negative Impulse Voltage using Trigger Sphere Gap', status: 'active' },
   { id: 'lab11', no: 11, title: 'การหาค่าแรงดันวาบไฟตามผิวอิมพัลส์วิกฤติ 50% (U50%)', en: '50% Critical Impulse Flash-Over on 22 kV Pin Insulator', status: 'active' },
   { id: 'lab12', no: 12, title: 'การวัดความต้านทานดิน', en: 'Ground Resistance Measurement', status: 'active' },
+  { id: 'lab13', no: 13, title: 'การเกิดแรงดันเกินในระบบไฟฟ้ากำลัง (Overvoltages)', en: 'Overvoltages in Power Systems — TOV, SOV, LOV & Travelling Wave', status: 'active' },
 ];
 
 window.HVLab.LAB1 = {
