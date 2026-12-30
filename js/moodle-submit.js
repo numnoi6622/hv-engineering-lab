@@ -23,7 +23,7 @@ window.HVLab.MoodleSubmit = (function () {
     lab10: { title: 'ใบงานที่ 10: อิมพัลส์ขั้วลบและ Trigger ทรงกลม (Trigatron)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11873' },
     lab11: { title: 'ใบงานที่ 11: การหาค่าแรงดันวาบไฟตามผิวอิมพัลส์วิกฤติ 50% (U50%)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11874' },
     lab12: { title: 'ใบงานที่ 12: การวัดความต้านทานดิน (Ground Resistance)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11875' },
-    lab13: { title: 'ใบงานที่ 13: การเกิดแรงดันเกินในระบบไฟฟ้ากำลัง (Overvoltages)', url: COURSE_URL },
+    lab13: { title: 'ใบงานที่ 13: การเกิดแรงดันเกินในระบบไฟฟ้ากำลัง (Overvoltages)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11882' },
   };
 
   function buildModal() {
