@@ -10,7 +10,7 @@ window.HVLab.CATALOG = [
   { id: 'lab1', no: 1, title: 'การสร้างและวัดแรงดันสูงกระแสสลับ', en: 'Generation and Measurement of AC Voltages', status: 'active' },
   { id: 'lab2', no: 2, title: 'การสร้างและวัดแรงดันสูงกระแสสลับ - แกปทรงกลม', en: 'AC High Voltage Measurement - Sphere Gap', status: 'active' },
   { id: 'lab3', no: 3, title: 'ลักษณะสนามไฟฟ้าต่อแรงดันเบรกดาวน์', en: 'The Breakdown Voltage Characteristics of Electric Field', status: 'active' },
-  { id: 'lab4', no: 4, title: 'การฉนวน (Insulation Screen)', en: 'Insulation Screen Testing', status: 'active' },
+  { id: 'lab4', no: 4, title: 'การศึกษาผลของความดันอากาศและชนิดของตัวกลางฉนวนต่อแรงดันเบรกดาวน์', en: 'Investigation of the Effects of Air Pressure and Insulating Media on Breakdown Voltage', status: 'active' },
   { id: 'lab5', no: 5, title: 'คุณสมบัติทางไฟฟ้าและการทดสอบลูกถ้วยฉนวน', en: 'Electrical Characteristics and Test of Insulators', status: 'active' },
   { id: 'lab6', no: 6, title: 'การสร้างและวัดแรงดันสูงกระแสตรง', en: 'Generation and Measurement of DC High-Voltage', status: 'active' },
   { id: 'lab7', no: 7, title: 'การสร้างและวัดแรงดันสูงกระแสตรงด้วยออสซิลโลสโคป', en: 'DC High-Voltage Measurement through Oscilloscope', status: 'active' },

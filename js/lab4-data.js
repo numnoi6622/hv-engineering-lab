@@ -14,8 +14,8 @@ window.HVLab.LAB4 = {
   facultyTh: 'คณะวิศวกรรมศาสตร์ สาขาวิชาวิศวกรรมไฟฟ้า',
   author: 'ผศ.ดร.ประกาศิต ศรีทะแก้ว',
   revision: 'Rev. 2025 (update 15 November 2025)',
-  titleTh: 'การฉนวน (Insulation Screen)',
-  titleEn: 'Insulation Screen',
+  titleTh: 'การศึกษาผลของความดันอากาศและชนิดของตัวกลางฉนวนต่อแรงดันเบรกดาวน์',
+  titleEn: 'Investigation of the Effects of Air Pressure and Insulating Media on Breakdown Voltage',
 
   equipment: [
     { no: 1, name: 'HV Test Transformer', type: 'TEO 100/10', qty: 1 },

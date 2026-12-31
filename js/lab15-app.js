@@ -118,6 +118,7 @@ window.HVLab.Lab15App = (function () {
     } catch (_) {}
 
     if (labId === 'lab2' && window.HVLab.Lab2Sim) setTimeout(() => window.HVLab.Lab2Sim.render(), 40);
+    if (labId === 'lab4' && window.HVLab.Lab4Charts) setTimeout(() => window.HVLab.Lab4Charts.render(), 40);
     if (labId === 'lab8' && window.HVLab.Lab8Sim) setTimeout(() => window.HVLab.Lab8Sim.render(), 40);
     if (labId === 'lab9' && window.HVLab.Lab9Sim) setTimeout(() => window.HVLab.Lab9Sim.render(), 40);
     if (labId === 'lab10' && window.HVLab.Lab10Sim) setTimeout(() => window.HVLab.Lab10Sim.render(), 40);
