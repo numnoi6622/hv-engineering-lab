@@ -4082,7 +4082,7 @@
           <section class="hero-card">
             <div class="hero-eyebrow">ENGEE 121 • Experiment No. 14 • IEC 60243-1 &amp; IEC 60156</div>
             <h1>การเบรกดาวน์ในฉนวนของแข็ง (Breakdown in Solid Dielectrics)</h1>
-            <p class="hero-subtitle">ศึกษาวัสดุ PVC, XLPE, Epoxy Resin, Acrylic และ Transformer Pressboard พร้อมวิเคราะห์ E<sub>bd</sub> = V<sub>bd</sub> / d และกลไกการเจาะทะลุ</p>
+            <p class="hero-subtitle">ศึกษาวัสดุ PVC, XLPE, Epoxy Resin, Acrylic, Transformer Pressboard และกระจก (Glass) ภายใต้แหล่งจ่าย HVAC, HVDC+ และ HVDC−</p>
             <div class="hero-meta">
               <span class="meta-pill">สมการหลัก: <strong>E<sub>bd</sub> = V<sub>bd</sub> / d (kV/mm)</strong></span>
               <span class="meta-pill">มาตรฐาน: <strong>IEC 60243-1 (Solid) • IEC 60156 (Liquid)</strong></span>
@@ -4120,6 +4120,15 @@
               </div>
             </div>
             <div class="card-body">
+              <!-- Supply Type Selector: HVAC / HVDC+ / HVDC− -->
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <div class="fem-mode-tabs">
+                  <button type="button" class="fem-mode-btn active" data-l14-src="hvac">HVAC (50 Hz)</button>
+                  <button type="button" class="fem-mode-btn" data-l14-src="hvdc_pos">HVDC+ (ขั้วบวก)</button>
+                  <button type="button" class="fem-mode-btn" data-l14-src="hvdc_neg">HVDC− (ขั้วลบ)</button>
+                </div>
+                <span style="font-size:12px;color:#93c5fd;">เลือกแหล่งจ่ายเพื่อเปรียบเทียบผลความสูญเสีย tan δ และขั้วประจุ (Space Charge)</span>
+              </div>
               <div class="fem-layout">
                 <div class="fem-controls">
                   <div class="fem-ctrl-row">
@@ -4130,6 +4139,7 @@
                       <option value="epoxy">Epoxy Resin</option>
                       <option value="acrylic">Acrylic (PMMA)</option>
                       <option value="pressboard">Transformer Pressboard (ชุบน้ำมัน)</option>
+                      <option value="glass">Glass (กระจก / Toughened Glass)</option>
                     </select>
                   </div>
                   <div class="fem-ctrl-row">
@@ -4143,7 +4153,7 @@
                   </div>
                   <div class="fem-ctrl-row"><label><span>ความหนาชิ้นงาน (d)</span><code id="l14s_dVal">1.5 mm</code></label><input type="range" id="l14s_dSlider" class="regulator-slider" min="0.2" max="5.0" step="0.1" value="1.5"></div>
                   <div class="fem-ctrl-row"><label><span>อุณหภูมิทดสอบ</span><code id="l14s_tVal">25 °C</code></label><input type="range" id="l14s_tSlider" class="regulator-slider" min="20" max="110" step="5" value="25"></div>
-                  <div class="fem-ctrl-row"><label><span>แรงดันทดสอบ AC ที่จ่ายเอง</span><code id="l14s_vAppVal">0.0 kV</code></label><input type="range" id="l14s_voltSlider" class="regulator-slider" min="0" max="150" step="1" value="0"></div>
+                  <div class="fem-ctrl-row"><label><span id="l14s_srcLbl">แรงดันทดสอบ HVAC ที่จ่ายเอง</span><code id="l14s_vAppVal">0.0 kV</code></label><input type="range" id="l14s_voltSlider" class="regulator-slider" min="0" max="150" step="1" value="0"></div>
                   <div class="fem-metrics" style="grid-template-columns:1fr 1fr;">
                     <div class="fem-metric-box"><small>V<sub>bd</sub> (คำนวณ)</small><strong id="l14s_vbdVal">—</strong></div>
                     <div class="fem-metric-box"><small>E<sub>bd</sub> = V<sub>bd</sub>/d</small><strong id="l14s_ebdVal">—</strong></div>
@@ -4164,10 +4174,28 @@
             </div>
             <div class="card-body">
               <div class="table-scroll">
-                <table class="lab-data-table" style="min-width:740px;">
-                  <thead><tr><th>#</th><th>วัสดุ</th><th>d (mm)</th><th>V<sub>bd</sub> (kV)</th><th>E<sub>bd</sub> (kV/mm)</th><th>กลไก</th><th>อุณหภูมิ</th></tr></thead>
+                <table class="lab-data-table" style="min-width:940px;">
+                  <thead>
+                    <tr>
+                      <th style="width:42px;">#</th>
+                      <th>วัสดุฉนวน</th>
+                      <th style="width:92px;">แหล่งจ่าย</th>
+                      <th style="width:82px;">d (mm)</th>
+                      <th style="width:82px;">T (°C)</th>
+                      <th style="width:100px;">กลไก</th>
+                      <th style="width:88px;">V<sub>bd</sub> (kV)</th>
+                      <th style="width:110px;">E<sub>bd</sub> (kV/mm)</th>
+                      <th>ข้อสังเกต / วิเคราะห์ผล</th>
+                      <th style="width:48px;" class="no-print">ลบ</th>
+                    </tr>
+                  </thead>
                   <tbody id="l14_recordsBody"></tbody>
                 </table>
+              </div>
+              <div class="fem-metrics" style="margin-top:12px;">
+                <div class="fem-metric-box" style="background:#f8fafc;border:1px solid var(--border);"><small>จำนวนการทดสอบ</small><strong id="l14_sumCount" style="color:var(--navy-900);">0 รายการ</strong></div>
+                <div class="fem-metric-box" style="background:#f8fafc;border:1px solid var(--border);"><small>ค่า E<sub>bd</sub> เฉลี่ย</small><strong id="l14_sumAvg" style="color:var(--navy-900);">—</strong></div>
+                <div class="fem-metric-box" style="background:#f8fafc;border:1px solid var(--border);"><small>E<sub>bd</sub> สูงสุดที่บันทึกได้</small><strong id="l14_sumMax" style="color:#b45309;font-size:13px;">—</strong></div>
               </div>
             </div>
           </section>
@@ -4399,9 +4427,9 @@
   <script src="js/lab13-data.js?v=34"></script>
   <script src="js/lab13-sim.js?v=34"></script>
   <script src="js/lab13-app.js?v=34"></script>
-  <script src="js/lab14-data.js?v=34"></script>
-  <script src="js/lab14-sim.js?v=35"></script>
-  <script src="js/lab14-app.js?v=35"></script>
+  <script src="js/lab14-data.js?v=36"></script>
+  <script src="js/lab14-sim.js?v=36"></script>
+  <script src="js/lab14-app.js?v=36"></script>
   <script src="js/lab15-data.js?v=34"></script>
   <script src="js/lab15-sim.js?v=34"></script>
   <script src="js/lab15-app.js?v=34"></script>

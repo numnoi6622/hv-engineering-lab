@@ -12,10 +12,11 @@ window.HVLab.Lab14Sim = (function () {
   const LAB14 = window.HVLab.LAB14;
   const state = {
     matId: 'xlpe',
+    source: 'hvac',    // 'hvac' | 'hvdc_pos' | 'hvdc_neg'
     mech: 'treeing',   // 'intrinsic' | 'thermal' | 'treeing' | 'tracking'
     thickMm: 1.5,      // 0.2 - 5.0 mm
     tempC: 25,         // 20 - 110 °C
-    appliedKv: 0,      // 0 - 120 kV
+    appliedKv: 0,      // 0 - 150 kV
     broken: false,
     flashAlpha: 0,
   };
@@ -26,16 +27,23 @@ window.HVLab.Lab14Sim = (function () {
     return LAB14.materials.find((m) => m.id === state.matId) || LAB14.materials[0];
   }
 
+  function getSource() {
+    return (LAB14.sources || []).find((s) => s.id === state.source) || { id: 'hvac', label: 'HVAC (50 Hz)', short: 'HVAC', factor: 1.0, color: '#38bdf8' };
+  }
+
   function computeVbd() {
     const m = getMaterial();
+    const src = getSource();
     // Thermal derating factor
     const tempFactor = state.mech === 'thermal'
       ? Math.max(0.45, 1 - (state.tempC - 25) * 0.0065)
       : Math.max(0.75, 1 - (state.tempC - 25) * 0.0025);
     const mechFactor = state.mech === 'intrinsic' ? 1.15 : state.mech === 'treeing' ? 0.78 : state.mech === 'tracking' ? 0.58 : 0.85;
-    const vBd = m.eNom * Math.pow(state.thickMm, m.exp) * tempFactor * mechFactor;
+    // HVDC has less dielectric loss / fatigue than HVAC 50 Hz
+    const sourceFactor = src.factor || 1.0;
+    const vBd = m.eNom * Math.pow(state.thickMm, m.exp) * tempFactor * mechFactor * sourceFactor;
     const eBd = vBd / state.thickMm;
-    return { m, vBd, eBd };
+    return { m, src, vBd, eBd };
   }
 
   function updateUI(info) {
@@ -45,15 +53,16 @@ window.HVLab.Lab14Sim = (function () {
     set('l14s_vbdVal', `${info.vBd.toFixed(1)} kV`);
     set('l14s_ebdVal', `${info.eBd.toFixed(1)} kV/mm`);
     set('l14s_vAppVal', `${state.appliedKv.toFixed(1)} kV`);
+    set('l14s_srcLbl', `แรงดันทดสอบ ${info.src.short} ที่จ่ายเอง`);
 
     const badge = document.getElementById('l14s_statusBadge');
     if (badge) {
       if (state.broken || state.appliedKv >= info.vBd) {
-        badge.textContent = `💥 BREAKDOWN! (${state.mech.toUpperCase()}) ที่ ${info.vBd.toFixed(1)} kV • E_bd = ${info.eBd.toFixed(1)} kV/mm`;
+        badge.textContent = `💥 BREAKDOWN! (${info.src.short} • ${state.mech.toUpperCase()}) ที่ ${info.vBd.toFixed(1)} kV • E_bd = ${info.eBd.toFixed(1)} kV/mm`;
         badge.style.background = '#7f1d1d'; badge.style.color = '#fecaca'; badge.style.borderColor = '#ef4444';
       } else {
         const pct = Math.min(100, (state.appliedKv / info.vBd) * 100);
-        badge.textContent = `สถานะฉนวน: ทนแรงดันได้ (${pct.toFixed(0)}% ของ V_bd = ${info.vBd.toFixed(1)} kV)`;
+        badge.textContent = `${info.src.short}: ทนแรงดันได้ (${pct.toFixed(0)}% ของ V_bd = ${info.vBd.toFixed(1)} kV)`;
         badge.style.background = pct >= 80 ? '#78350f' : '#14532d';
         badge.style.color = pct >= 80 ? '#fde68a' : '#bbf7d0';
         badge.style.borderColor = pct >= 80 ? '#f59e0b' : '#22c55e';
@@ -116,8 +125,8 @@ window.HVLab.Lab14Sim = (function () {
     // Top HV electrode (IEC 60243-1 cylinder)
     ctx.fillStyle = '#cbd5e1';
     ctx.fillRect(cx - 26, specY - 56, 52, 56);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillText('HV AC', cx, specY - 24);
+    ctx.fillStyle = info.src.id === 'hvdc_neg' ? '#b45309' : info.src.id === 'hvdc_pos' ? '#047857' : '#0f172a';
+    ctx.fillText(info.src.short, cx, specY - 24);
 
     // Mechanism visualization
     const stress = Math.min(1, state.appliedKv / info.vBd);
@@ -156,7 +165,7 @@ window.HVLab.Lab14Sim = (function () {
     ctx.fillText(`d=${state.thickMm.toFixed(1)} mm`, cx + specW / 2 + 6, specY + specH / 2);
     ctx.fillStyle = '#93c5fd';
     ctx.textAlign = 'center';
-    ctx.fillText(`${info.m.name} • ${state.mech.toUpperCase()}`, cx, 24);
+    ctx.fillText(`${info.m.name} • ${info.src.short} • ${state.mech.toUpperCase()}`, cx, 24);
 
     // Right: V_bd vs Thickness curve
     const gx = splitX + 46, gy = 40, gw = w - gx - 20, gh = h - 84;
@@ -171,7 +180,7 @@ window.HVLab.Lab14Sim = (function () {
     ctx.beginPath();
     for (let i = 0; i <= 40; i++) {
       const d = 0.2 + (i / 40) * 4.8;
-      const v = info.m.eNom * Math.pow(d, info.m.exp) * (state.mech === 'intrinsic' ? 1.15 : state.mech === 'treeing' ? 0.78 : state.mech === 'tracking' ? 0.58 : 0.85);
+      const v = info.m.eNom * Math.pow(d, info.m.exp) * info.src.factor * (state.mech === 'intrinsic' ? 1.15 : state.mech === 'treeing' ? 0.78 : state.mech === 'tracking' ? 0.58 : 0.85);
       const px = gx + ((d - 0.2) / 4.8) * gw;
       const py = gy + gh - Math.min(1, v / maxV) * gh;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
@@ -230,6 +239,14 @@ window.HVLab.Lab14Sim = (function () {
       render();
     };
 
+    document.querySelectorAll('[data-l14-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.source = btn.dataset.l14Src;
+        document.querySelectorAll('[data-l14-src]').forEach((b) => b.classList.toggle('active', b === btn));
+        syncResetV();
+      });
+    });
+
     document.getElementById('l14s_matSel').addEventListener('change', (e) => { state.matId = e.target.value; syncResetV(); });
     document.getElementById('l14s_mechSel').addEventListener('change', (e) => { state.mech = e.target.value; syncResetV(); });
     document.getElementById('l14s_dSlider').addEventListener('input', (e) => { state.thickMm = Number(e.target.value); state.broken = false; render(); });
@@ -246,11 +263,13 @@ window.HVLab.Lab14Sim = (function () {
       if (window.HVLab.Lab14App && window.HVLab.Lab14App.addRecord) {
         window.HVLab.Lab14App.addRecord({
           material: info.m.name.split(' ')[0],
+          source: info.src.short,
           thickness: state.thickMm.toFixed(1),
+          temp: String(state.tempC),
+          mech: state.mech,
           vbd: info.vBd.toFixed(1),
           ebd: info.eBd.toFixed(2),
-          mech: state.mech,
-          temp: String(state.tempC),
+          note: '',
         });
       }
     });
