@@ -17,29 +17,30 @@ window.HVLab.Lab4Charts = (function () {
 
   let canvas = null;
 
-  function getGaugeKpa() {
+  function getGaugeInfo() {
     if (state.activeMedium === 'vacuum') {
       const sel = document.getElementById('l4s_vacBarSel');
-      const bar = sel ? parseFloat(sel.value) : -20;
-      // Display note: convert typical gauge reading to kPa (clamped >= -pAtm)
-      return Math.max(-state.pAtmKpa + 2, bar * 3.0); // scaled to fit vacuum range cleanly
+      const inHg = sel ? parseFloat(sel.value) : -20;
+      const kpa = inHg * 3.38639; // Exact: 1 inHg = 3.38639 kPa
+      return { kpa, label: `${inHg} inHg` };
     }
     if (state.activeMedium === 'compressed') {
       const sel = document.getElementById('l4s_compBarSel');
-      const bar = sel ? parseFloat(sel.value) : 20;
-      return bar * 100; // 1 bar = 100 kPa
+      const psi = sel ? parseFloat(sel.value) : 20;
+      const kpa = psi * 6.89476; // Exact: 1 psi = 6.89476 kPa
+      return { kpa, label: `${psi >= 0 ? '+' : ''}${psi} psi` };
     }
-    return 0; // Oil test vessel at atmospheric pressure
+    return { kpa: 0, label: '0 (บรรยากาศ)' };
   }
 
   function updatePressureReadout() {
-    const pGauge = getGaugeKpa();
-    const pAbs = Math.max(0, state.pAtmKpa + pGauge);
+    const g = getGaugeInfo();
+    const pAbs = Math.max(0.1, state.pAtmKpa + g.kpa);
     const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
-    set('l4p_gaugeVal', `${pGauge >= 0 ? '+' : ''}${pGauge.toFixed(1)} kPa`);
+    set('l4p_gaugeVal', `${g.label} (${g.kpa >= 0 ? '+' : ''}${g.kpa.toFixed(1)} kPa)`);
     set('l4p_atmVal', `${state.pAtmKpa.toFixed(1)} kPa`);
-    set('l4p_absVal', `${pAbs.toFixed(1)} kPa (${(pAbs / 100).toFixed(2)} bar)`);
-    return { pGauge, pAbs };
+    set('l4p_absVal', `${pAbs.toFixed(1)} kPa (${(pAbs / 6.89476).toFixed(1)} psia)`);
+    return { pGauge: g.kpa, pAbs };
   }
 
   // Model V_bd(pAbs_kPa, elec, dCm=1.0) in kV peak for air

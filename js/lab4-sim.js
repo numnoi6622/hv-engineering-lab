@@ -125,8 +125,8 @@ window.HVLab.Lab4Sim = (function () {
       const mLabel = state.medium === 'oil'
         ? `6.1 น้ำมัน (${state.oilGapCm} cm)`
         : state.medium === 'vacuum'
-          ? `6.2 สุญญากาศ (${state.vacBar} bar)`
-          : `6.3 อากาศอัด (${state.compBar} bar)`;
+          ? `6.2 สุญญากาศ (${state.vacBar} inHg)`
+          : `6.3 อากาศอัด (${state.compBar} psi)`;
       recBtn.textContent = `＋ บันทึก ${uBd.toFixed(1)} kV ลง ${mLabel}`;
     }
   }
@@ -423,8 +423,8 @@ window.HVLab.Lab4Sim = (function () {
       const readStr = state.medium === 'oil'
         ? `${state.oilGapCm.toFixed(1)} cm`
         : state.medium === 'vacuum'
-          ? `${state.vacBar} bar`
-          : `${state.compBar} bar`;
+          ? `${state.vacBar} inHg`
+          : `${state.compBar} psi`;
       ctx.fillText(readStr, panelX + panelW / 2, gY + 56);
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '600 10px "JetBrains Mono", monospace';
@@ -440,8 +440,8 @@ window.HVLab.Lab4Sim = (function () {
     const label = state.medium === 'oil'
       ? state.oilGapCm.toFixed(1)
       : state.medium === 'vacuum'
-        ? `${state.vacBar} bar`
-        : `${state.compBar} bar`;
+        ? `${state.vacBar} inHg`
+        : `${state.compBar} psi`;
     if (onRecordCb) onRecordCb(state.medium, label, state.electrode, uBd.toFixed(1));
   }
 
