@@ -16,8 +16,9 @@ window.HVLab.Lab4Sim = (function () {
     electrode: 'sphere',  // 'sphere' | 'plate' | 'point'
     voltageKv: 0,         // Applied test voltage (0 - 120 kV peak)
     oilGapCm: 0.4,        // 0.2, 0.4, 0.6, 0.8 cm
-    vacBar: -20,          // -30, -20, -10, 0 bar
-    compBar: 20,          // 0, 10, 20, 30 bar
+    airGapCm: 1.0,        // 0.2 - 5.0 cm (step 0.2) for vacuum & compressed air
+    vacBar: -20,          // -30, -20, -10, 0 inHg
+    compBar: 20,          // 0, 10, 20, 30 psi
     ramping: false,
     breakdownTriggered: false,
     lastBreakdownKv: null,
@@ -56,19 +57,19 @@ window.HVLab.Lab4Sim = (function () {
       const d = state.oilGapCm; // cm
       baseKv = 76 * Math.pow(d, 0.72); // 0.2->23.9, 0.4->39.3, 0.6->52.6, 0.8->64.7 kV
     } else if (state.medium === 'vacuum') {
-      // d = 1 cm; lower pressure (more negative bar) -> higher dielectric strength
+      // Lower pressure (more negative inHg) -> higher dielectric strength; scales with gap d
       const absVac = Math.abs(state.vacBar); // 0 to 30
-      baseKv = 31.7 + absVac * 1.08; // 0->31.7, -10->42.5, -20->53.3, -30->64.1 kV
+      baseKv = (31.7 + absVac * 1.08) * Math.pow(state.airGapCm, 0.85);
     } else if (state.medium === 'compressed') {
-      // d = 1 cm; Paschen-like increase with pressure 0 to 30 bar
-      baseKv = 31.7 + state.compBar * 1.82; // 0->31.7, 10->49.9, 20->68.1, 30->86.3 kV
+      // Paschen-like increase with pressure 0 to 30 psi and gap d
+      baseKv = (31.7 + state.compBar * 1.82) * Math.pow(state.airGapCm, 0.85);
     }
 
     return Math.round(baseKv * elecFactor * srcFactor * 10) / 10;
   }
 
   function getCurrentGapMm() {
-    return state.medium === 'oil' ? state.oilGapCm * 10 : 10;
+    return state.medium === 'oil' ? state.oilGapCm * 10 : state.airGapCm * 10;
   }
 
   function updateUI() {
@@ -82,6 +83,7 @@ window.HVLab.Lab4Sim = (function () {
     setEl('l4s_ubdVal', `${uBd.toFixed(1)} kV`);
     setEl('l4s_ebVal', `${(uBd / gapMm).toFixed(2)} kV/mm`);
     setEl('l4s_stressVal', `${eStress.toFixed(2)} kV/mm`);
+    setEl('l4s_airGapVal', `${state.airGapCm.toFixed(1)} cm`);
 
     const vSlider = document.getElementById('l4s_voltSlider');
     if (vSlider) vSlider.value = String(state.voltageKv);
@@ -90,6 +92,8 @@ window.HVLab.Lab4Sim = (function () {
     document.getElementById('l4s_oilCtrl').style.display = state.medium === 'oil' ? 'block' : 'none';
     document.getElementById('l4s_vacCtrl').style.display = state.medium === 'vacuum' ? 'block' : 'none';
     document.getElementById('l4s_compCtrl').style.display = state.medium === 'compressed' ? 'block' : 'none';
+    const airGapCtrl = document.getElementById('l4s_airGapCtrl');
+    if (airGapCtrl) airGapCtrl.style.display = state.medium === 'oil' ? 'none' : 'block';
 
     const status = document.getElementById('l4s_statusBadge');
     if (status) {
@@ -249,7 +253,7 @@ window.HVLab.Lab4Sim = (function () {
     const cx = chX + chW / 2;
     const gapVisualPx = state.medium === 'oil'
       ? 48 + (state.oilGapCm - 0.2) * 110 // 48 to 114 px
-      : 92;
+      : 40 + ((state.airGapCm - 0.2) / 4.8) * 90; // 40 to 130 px (0.2 - 5.0 cm)
     const botSurfaceY = chY + chH - 58;
     const topSurfaceY = botSurfaceY - gapVisualPx;
 
@@ -357,7 +361,7 @@ window.HVLab.Lab4Sim = (function () {
     ctx.stroke();
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`d=${state.medium === 'oil' ? state.oilGapCm.toFixed(1) : '1.0'} cm`, rx - 8, (topSurfaceY + botSurfaceY) / 2);
+    ctx.fillText(`d=${state.medium === 'oil' ? state.oilGapCm.toFixed(1) : state.airGapCm.toFixed(1)} cm`, rx - 8, (topSurfaceY + botSurfaceY) / 2);
 
     // Top HV Label
     ctx.fillStyle = state.source === 'hvdc' ? '#facc15' : '#60a5fa';
@@ -496,6 +500,14 @@ window.HVLab.Lab4Sim = (function () {
       state.voltageKv = 0;
       updateUI();
     });
+    const airGapSl = document.getElementById('l4s_airGapSlider');
+    if (airGapSl) {
+      airGapSl.addEventListener('input', (e) => {
+        state.airGapCm = parseFloat(e.target.value);
+        state.voltageKv = 0;
+        updateUI();
+      });
+    }
 
     document.getElementById('l4s_btnAutoRamp').addEventListener('click', () => {
       if (state.ramping) {

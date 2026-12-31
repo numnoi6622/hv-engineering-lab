@@ -75,7 +75,7 @@ window.HVLab.Lab4Charts = (function () {
 
     const dCm = state.activeMedium === 'oil'
       ? parseFloat(document.getElementById('l4s_oilGapSel')?.value || '0.4')
-      : 1.0;
+      : parseFloat(document.getElementById('l4s_airGapSlider')?.value || '1.0');
 
     const xMax = state.chartMode === 'paschen' ? 600 : 500;
     const xMin = 10;
@@ -212,6 +212,8 @@ window.HVLab.Lab4Charts = (function () {
       const el = document.getElementById(id);
       if (el) el.addEventListener('change', render);
     });
+    const airGapSl = document.getElementById('l4s_airGapSlider');
+    if (airGapSl) airGapSl.addEventListener('input', render);
 
     render();
   }
