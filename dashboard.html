@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENGEE 121 | Dashboard Suite — วิศวกรรมไฟฟ้าแรงสูง</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=44">
+</head>
+<body>
+  <header class="dash-topbar">
+    <div class="dash-brand">
+      <span class="dash-brand-badge">ENGEE 121</span>
+      <div>
+        <h1>High Voltage Lab Dashboard Suite</h1>
+        <small>RMUTL Chiang Rai • ผศ.ดร.ประกาศิต ศรีทะแก้ว • ข้อมูลตัวอย่าง + เชื่อมผลจริงจาก localStorage</small>
+      </div>
+    </div>
+    <div class="dash-actions">
+      <a href="index.html" class="d-btn">← กลับหน้าใบงาน (LAB 0–15)</a>
+      <button type="button" class="d-btn d-btn-gold" onclick="window.print()">🖨 พิมพ์รายงาน PDF</button>
+    </div>
+  </header>
+
+  <nav class="dash-tabs no-print" role="tablist">
+    <button type="button" class="dash-tab active" data-tab="student">👨‍🎓 Student Dashboard</button>
+    <button type="button" class="dash-tab" data-tab="instructor">👨‍🏫 Instructor Dashboard</button>
+    <button type="button" class="dash-tab" data-tab="safety">🛡 Safety Dashboard (LAB 0)</button>
+    <button type="button" class="dash-tab" data-tab="analytics">📈 Engineering Analytics</button>
+    <button type="button" class="dash-tab" data-tab="lab4">🧪 LAB 4 Pressure Dashboard</button>
+    <button type="button" class="dash-tab" data-tab="obe">🎓 Curriculum (OBE / AUN-QA &amp; Reports)</button>
+  </nav>
+
+  <main class="dash-container">
+    <!-- ==================== 1. STUDENT DASHBOARD ==================== -->
+    <section class="dash-panel active" id="panel_student">
+      <div class="kpi-grid">
+        <div class="kpi-card"><small>ใบงานที่ได้รับมอบหมาย</small><strong>16</strong></div>
+        <div class="kpi-card green"><small>ดำเนินการเสร็จ</small><strong>12/16</strong></div>
+        <div class="kpi-card gold"><small>ความก้าวหน้า</small><strong>75%</strong></div>
+        <div class="kpi-card"><small>คะแนนเฉลี่ย</small><strong>82.50%</strong></div>
+        <div class="kpi-card green"><small>แบบทดสอบความปลอดภัย</small><strong>8/8</strong></div>
+        <div class="kpi-card amber"><small>CLO ที่ผ่าน</small><strong>2/3 CLO</strong></div>
+        <div class="kpi-card amber"><small>งานที่ต้องแก้ไข</small><strong>2</strong></div>
+        <div class="kpi-card red"><small>งานที่ยังไม่ส่ง</small><strong>4</strong></div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-card-head">
+          <div><h2>ความก้าวหน้ารายใบงาน (LAB 0 – LAB 15)</h2><p class="d-card-sub">แยกสถานะ ทำครบ / ส่งแล้ว / รอตรวจ / ผ่านเกณฑ์ ออกจากกันอย่างชัดเจน</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th>ใบงาน</th><th>ความก้าวหน้า</th><th>คะแนน</th><th>สถานะ</th><th>ดำเนินการ</th></tr></thead>
+            <tbody id="sd_labsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-card-head"><div><h2>ผลลัพธ์การเรียนรู้รายบุคคล (CLO Attainment)</h2><p class="d-card-sub">คลิกแต่ละแถวเพื่อดูใบงานและคำแนะนำที่ควรทบทวน (เกณฑ์ผ่าน 70%)</p></div></div>
+        <div class="chart-box" style="margin-bottom:12px;"><canvas id="sd_cloCanvas"></canvas></div>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th>ผลลัพธ์การเรียนรู้ (CLO)</th><th>คะแนน</th><th>เกณฑ์ผ่าน</th><th>สถานะ</th></tr></thead>
+            <tbody id="sd_cloBody"></tbody>
+          </table>
+        </div>
+        <div class="advice-box">
+          <strong>💡 คำแนะนำอัตโนมัติ:</strong> คุณควรทบทวน <strong>LAB 0, LAB 3 และ LAB 13</strong> โดยเฉพาะการประเมินความเสี่ยงจากพลังงานสะสมและการตรวจสอบความพร้อมก่อนเปลี่ยนวงจร (CLO3 = 65%)
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INSTRUCTOR DASHBOARD ==================== -->
+    <section class="dash-panel" id="panel_instructor">
+      <div class="filters-bar no-print">
+        <label>ปีการศึกษา<select><option>2569</option><option>2568</option></select></label>
+        <label>ภาคเรียน<select><option>2</option><option>1</option></select></label>
+        <label>หมู่เรียน<select><option>ทั้งหมด</option><option>วศ.บ.ไฟฟ้า 1/69</option><option>วศ.บ.ไฟฟ้า 2/69</option></select></label>
+        <label>กลุ่มทดลอง<select><option>ทุกกลุ่ม</option><option>กลุ่ม 1</option><option>กลุ่ม 2</option></select></label>
+        <label>ใบงาน<select><option>ทั้งหมด (LAB 0–15)</option><option>LAB 0 Safety</option><option>LAB 4 Pressure</option><option>LAB 8 Impulse</option></select></label>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><small>นักศึกษาลงทะเบียน</small><strong>40 คน</strong></div>
+        <div class="kpi-card"><small>เริ่มเรียนแล้ว</small><strong>38 คน</strong></div>
+        <div class="kpi-card green"><small>ส่งครบตามกำหนด</small><strong>32 คน</strong></div>
+        <div class="kpi-card green"><small>ผ่าน Safety &amp; ยืนยันแล้ว</small><strong>36 คน</strong></div>
+        <div class="kpi-card red"><small>นักศึกษาที่ต้องติดตาม</small><strong>6 คน</strong></div>
+        <div class="kpi-card amber"><small>ใบงานรอตรวจ</small><strong>18</strong></div>
+        <div class="kpi-card amber"><small>ต้องส่งแก้ไข</small><strong>7</strong></div>
+        <div class="kpi-card gold"><small>คะแนนเฉลี่ยรายวิชา</small><strong>81.25%</strong></div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box"><h3>1. ความก้าวหน้าแต่ละ LAB (Stacked Bar)</h3><canvas id="id_progressCanvas"></canvas></div>
+        <div class="chart-box"><h3>2. คะแนนเฉลี่ยรายใบงาน (Bar Chart)</h3><canvas id="id_avgScoreCanvas"></canvas></div>
+        <div class="chart-box"><h3>3. คะแนน Pre-test vs Post-test (Grouped Bar)</h3><canvas id="id_prePostCanvas"></canvas></div>
+        <div class="chart-box"><h3>4. การกระจายคะแนน (Histogram)</h3><canvas id="id_histCanvas"></canvas></div>
+        <div class="chart-box"><h3>5. การบรรลุ CLO รายวิชา (Horizontal Bar)</h3><canvas id="id_cloCanvas"></canvas></div>
+        <div class="chart-box"><h3>6. ข้อผิดพลาดที่พบบ่อย (Pareto Chart)</h3><canvas id="id_paretoCanvas"></canvas></div>
+      </div>
+
+      <div class="d-card">
+        <div class="d-card-head">
+          <div><h2>Heatmap ผลการเรียนรายบุคคล (คลิกช่องเพื่อดูหลักฐาน)</h2><p class="d-card-sub">🟢 ดี (≥80) • 🟡 ผ่านขั้นต่ำ (70-79) • 🟠 ต้องประเมินซ้ำ/ขาดเงื่อนไข LAB 0 • 🔴 ไม่ผ่าน (&lt;60) • 🟣 รอตรวจ • ⚪ ยังไม่มีข้อมูล</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th>นักศึกษา</th><th>LAB 0</th><th>LAB 1</th><th>LAB 2</th><th>LAB 3</th><th>LAB 4</th><th>LAB 5</th></tr></thead>
+            <tbody id="id_heatmapBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SAFETY DASHBOARD ==================== -->
+    <section class="dash-panel" id="panel_safety">
+      <div class="safety-alert">
+        ⚠ ข้อกำหนดสำคัญ: การผ่านแบบทดสอบออนไลน์เพียงอย่างเดียวต้องไม่ทำให้ระบบอนุญาตเข้าปฏิบัติการจริงโดยอัตโนมัติ และ Dashboard นี้ไม่ใช้ทดแทนระบบป้องกันทางกายภาพของห้องปฏิบัติการ
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card green"><small>Safety Quiz</small><strong id="sf_quiz">8/8</strong></div>
+        <div class="kpi-card green"><small>Risk Assessment</small><strong id="sf_risk">8/8</strong></div>
+        <div class="kpi-card green"><small>Emergency Scenario</small><strong>4/4</strong></div>
+        <div class="kpi-card green"><small>การประเมินกรณีศึกษา</small><strong>ผ่าน</strong></div>
+        <div class="kpi-card"><small>จำนวนครั้งที่ทดสอบ</small><strong>2 ครั้ง</strong></div>
+        <div class="kpi-card amber"><small>คะแนนครั้งแรก / ล่าสุด</small><strong>6/8 → 8/8</strong></div>
+        <div class="kpi-card gold"><small>การยืนยันโดยผู้ควบคุม</small><strong id="sf_sup" style="font-size:15px;">ยืนยันแล้ว</strong></div>
+        <div class="kpi-card"><small>รอบ/เวลาที่อนุญาต</small><strong id="sf_time" style="font-size:12px;">—</strong></div>
+      </div>
+
+      <div class="d-card">
+        <h2>ผังเงื่อนไขการอนุญาตเข้าปฏิบัติการ (LAB 0 Safety Gate)</h2>
+        <div style="overflow-x:auto;margin-top:10px;">
+          <svg viewBox="0 0 820 155" style="width:100%;min-width:650px;height:auto;display:block;">
+            <defs><marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+            <g font-family="IBM Plex Sans Thai,sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
+              <rect x="8" y="34" width="128" height="46" rx="10" fill="#e0f2fe" stroke="#0284c7"/><text x="72" y="54" fill="#075985">Safety Quiz</text><text x="72" y="70" fill="#075985">ครบ 8/8?</text>
+              <line x1="136" y1="57" x2="176" y2="57" stroke="#334155" stroke-width="1.6" marker-end="url(#sa)"/>
+              <rect x="178" y="34" width="136" height="46" rx="10" fill="#e0f2fe" stroke="#0284c7"/><text x="246" y="54" fill="#075985">Risk &amp; Scenario</text><text x="246" y="70" fill="#075985">ผ่านเกณฑ์?</text>
+              <line x1="314" y1="57" x2="354" y2="57" stroke="#334155" stroke-width="1.6" marker-end="url(#sa)"/>
+              <rect x="356" y="34" width="142" height="46" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="427" y="54" fill="#92400e">รอผู้ควบคุม</text><text x="427" y="70" fill="#92400e">ตรวจสอบยืนยัน</text>
+              <line x1="498" y1="57" x2="540" y2="57" stroke="#16a34a" stroke-width="1.6" marker-end="url(#sa)"/>
+              <rect x="542" y="34" width="136" height="46" rx="10" fill="#166534"/><text x="610" y="54" fill="#fff">✓ อนุญาตตามรอบ</text><text x="610" y="70" fill="#bbf7d0" font-size="10">บันทึกเวลา/ผู้ควบคุม</text>
+              <line x1="427" y1="80" x2="427" y2="108" stroke="#dc2626" stroke-width="1.6" marker-end="url(#sa)"/>
+              <rect x="356" y="110" width="142" height="34" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="427" y="131" fill="#991b1b">✗ ยังไม่อนุญาต</text>
+              <line x1="72" y1="80" x2="72" y2="108" stroke="#dc2626" stroke-width="1.4" marker-end="url(#sa)"/>
+              <rect x="10" y="110" width="124" height="34" rx="8" fill="#ffedd5" stroke="#ea580c"/><text x="72" y="131" fill="#9a3412">ทบทวน/สอบซ้ำ</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ENGINEERING ANALYTICS ==================== -->
+    <section class="dash-panel" id="panel_analytics">
+      <div class="d-card">
+        <div class="d-card-head">
+          <div><h2>เปรียบเทียบข้อมูล 3 แหล่ง (Theory • Simulation • Experiment)</h2><p class="d-card-sub">เส้นน้ำเงิน = ทฤษฎี, เส้นส้ม = Simulation, จุดเขียว = ทดลองจริง</p></div>
+          <select id="an_labSel" class="d-input">
+            <option value="lab1">LAB 1: Transformer Ratio</option>
+            <option value="lab2">LAB 2: Sphere Gap (IEC 60052)</option>
+            <option value="lab4">LAB 4: Vbd vs P_abs</option>
+            <option value="lab5">LAB 5: Insulator ESDD vs Wet FO</option>
+            <option value="lab7">LAB 7: Ripple vs Capacitance</option>
+            <option value="lab8" selected>LAB 8: Impulse Peak vs U₀</option>
+            <option value="lab12">LAB 12: Ground R_E vs S(P)%</option>
+            <option value="lab14">LAB 14: Solid XLPE V_bd vs d</option>
+            <option value="lab15">LAB 15: Protection Margin vs Lead</option>
+          </select>
+        </div>
+        <div class="chart-box"><canvas id="an_canvas"></canvas></div>
+        <div class="kpi-grid" style="margin-top:12px;">
+          <div class="kpi-card"><small>Mean (Exp)</small><strong id="an_mean">—</strong></div>
+          <div class="kpi-card"><small>SD (Exp)</small><strong id="an_sd">—</strong></div>
+          <div class="kpi-card"><small>CV (%)</small><strong id="an_cv">—</strong></div>
+          <div class="kpi-card amber"><small>MAE</small><strong id="an_mae">—</strong></div>
+          <div class="kpi-card amber"><small>RMSE</small><strong id="an_rmse">—</strong></div>
+          <div class="kpi-card green"><small>R²</small><strong id="an_r2">—</strong></div>
+        </div>
+      </div>
+      <div class="d-card">
+        <h2>รายการตัวชี้วัดและกราฟวิเคราะห์ประจำใบงาน (LAB 0 – LAB 15)</h2>
+        <div class="table-wrap"><table class="d-table"><thead><tr><th>LAB</th><th>หัวข้อ</th><th>กราฟ / ผลวิเคราะห์หลัก</th></tr></thead><tbody id="an_labsSummaryBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LAB 4 SPECIFIC DASHBOARD ==================== -->
+    <section class="dash-panel" id="panel_lab4">
+      <div class="d-card">
+        <div class="d-card-head">
+          <div><h2>LAB 4 Dashboard — ความดันอากาศและตัวกลางฉนวน</h2><p class="d-card-sub">ใช้หน่วยสุญญากาศเป็น <b>inHg</b> และอากาศอัดเป็น <b>psi</b> พร้อมแปลงเป็น <b>P_abs = P_atm + P_gauge</b></p></div>
+          <a href="index.html?lab=lab4" class="d-btn d-btn-primary">เปิดจำลอง LAB 4 →</a>
+        </div>
+        <div class="chart-box" style="margin-bottom:14px;"><canvas id="l4d_canvas"></canvas></div>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th>กลุ่มข้อมูล</th><th>พารามิเตอร์ที่จัดเก็บ</th><th>หน่วย / สถานะ</th></tr></thead>
+            <tbody>
+              <tr><td><strong>สภาพแวดล้อม</strong></td><td>Temperature, RH, Atmospheric Pressure</td><td>°C, %, kPa (P_atm ≈ 97.6 kPa)</td></tr>
+              <tr><td><strong>ห้องทดสอบ</strong></td><td>Gauge Pressure, Absolute Pressure</td><td>inHg (สุญญากาศ), psi (อากาศอัด) → kPa</td></tr>
+              <tr><td><strong>อิเล็กโทรด</strong></td><td>Sphere, Plate, Point</td><td>ระยะแกป 0.2–5.0 cm (step 0.2)</td></tr>
+              <tr><td><strong>แหล่งจ่าย</strong></td><td>HVAC (50 Hz), HVDC</td><td>Polarity +/-</td></tr>
+              <tr><td><strong>การวิเคราะห์</strong></td><td>pd, Mean, SD, CV</td><td>Valid / Outlier / ตรวจสอบหน่วย</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CURRICULUM (OBE / AUN-QA & 12 REPORTS) ==================== -->
+    <section class="dash-panel" id="panel_obe">
+      <div class="d-card">
+        <h2>9.1 CLO Attainment &amp; Assessment Coverage</h2>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th>CLO</th><th>ลงทะเบียน</th><th>ประเมินแล้ว</th><th>ผ่าน</th><th>ไม่ผ่าน</th><th>CLO Attainment</th><th>Coverage</th></tr></thead>
+            <tbody id="obe_cloBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <h2>9.2 CLO–PLO Mapping (R = Reinforce)</h2>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th>CLO</th><th style="text-align:center;">PLO1</th><th style="text-align:center;">PLO2</th><th style="text-align:center;">PLO3</th><th style="text-align:center;">PLO4</th><th style="text-align:center;">PLO6</th></tr></thead>
+            <tbody id="obe_mapBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <h2>9.3 บันทึกการปรับปรุงคุณภาพอย่างต่อเนื่อง (CQI — แก้ไขและบันทึกอัตโนมัติ)</h2>
+        <div class="table-wrap">
+          <table class="d-table">
+            <thead><tr><th style="width:76px;">CLO</th><th>ปัญหาที่พบ</th><th>แนวทางปรับปรุง</th><th style="width:140px;">ผลรอบถัดไป</th></tr></thead>
+            <tbody id="obe_cqiBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="d-card">
+        <h2>10. ระบบรายงานส่งออก 12 รายการ (R01 – R12)</h2>
+        <div class="reports-grid" id="obe_reportsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="dashModalBg">
+    <div class="modal-card">
+      <h3 id="dashModalTitle" style="margin:0 0 8px;color:var(--navy-900);"></h3>
+      <div id="dashModalBody" style="font-size:13.5px;color:#334155;line-height:1.6;"></div>
+      <div style="text-align:right;margin-top:16px;"><button type="button" class="d-btn d-btn-primary" id="dashModalClose">ปิด</button></div>
+    </div>
+  </div>
+
+  <script src="js/dashboard-data.js?v=44"></script>
+  <script src="js/dashboard-app.js?v=44"></script>
+</body>
+</html>
