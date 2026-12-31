@@ -6,6 +6,7 @@
 window.HVLab = window.HVLab || {};
 
 window.HVLab.CATALOG = [
+  { id: 'lab0', no: 0, title: 'ความปลอดภัยในห้องปฏิบัติการไฟฟ้าแรงสูง (Pre-Lab)', en: 'High Voltage Laboratory Safety', status: 'active' },
   { id: 'lab1', no: 1, title: 'การสร้างและวัดแรงดันสูงกระแสสลับ', en: 'Generation and Measurement of AC Voltages', status: 'active' },
   { id: 'lab2', no: 2, title: 'การสร้างและวัดแรงดันสูงกระแสสลับ - แกปทรงกลม', en: 'AC High Voltage Measurement - Sphere Gap', status: 'active' },
   { id: 'lab3', no: 3, title: 'ลักษณะสนามไฟฟ้าต่อแรงดันเบรกดาวน์', en: 'The Breakdown Voltage Characteristics of Electric Field', status: 'active' },

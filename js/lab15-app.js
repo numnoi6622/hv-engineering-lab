@@ -89,7 +89,7 @@ window.HVLab.Lab15App = (function () {
 
   function switchToLab(labId) {
     window.HVLab.activeLab = labId;
-    const allIds = Array.from({ length: 15 }, (_, i) => `lab${i + 1}`);
+    const allIds = Array.from({ length: 16 }, (_, i) => `lab${i}`);
     allIds.forEach((id) => {
       const v = document.getElementById(`${id}View`);
       if (v) v.style.display = id === labId ? '' : 'none';
@@ -127,6 +127,7 @@ window.HVLab.Lab15App = (function () {
     if (labId === 'lab14' && window.HVLab.Lab14Sim) setTimeout(() => window.HVLab.Lab14Sim.render(), 40);
     if (labId === 'lab15' && window.HVLab.Lab15Sim) setTimeout(() => window.HVLab.Lab15Sim.render(), 40);
 
+    if (labId === 'lab0' && window.HVLab.Lab0App) window.HVLab.Lab0App.updateProgress();
     if (labId === 'lab14' && window.HVLab.Lab14App) window.HVLab.Lab14App.updateProgress();
     if (labId === 'lab15') updateProgress();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -157,7 +158,7 @@ window.HVLab.Lab15App = (function () {
 
     try {
       const requested = new URLSearchParams(window.location.search).get('lab');
-      if (requested && /^lab([1-9]|1[0-5])$/.test(requested)) {
+      if (requested && /^lab([0-9]|1[0-5])$/.test(requested)) {
         switchToLab(requested);
       }
     } catch (_) {}

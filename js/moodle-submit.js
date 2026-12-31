@@ -11,6 +11,7 @@ window.HVLab.MoodleSubmit = (function () {
 
   // Exact Assignment URLs per lab (updated once Moodle assignments are created)
   const ASSIGNMENTS = {
+    lab0:  { title: 'LAB 0: ความปลอดภัยในห้องปฏิบัติการไฟฟ้าแรงสูง', url: COURSE_URL },
     lab1:  { title: 'ใบงานที่ 1: การสร้างและวัดแรงดันสูงกระแสสลับ', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11864' },
     lab2:  { title: 'ใบงานที่ 2: การสร้างและวัดแรงดันสูงกระแสสลับ - แกปทรงกลม (IEC 60052)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11865' },
     lab3:  { title: 'ใบงานที่ 3: ลักษณะสนามไฟฟ้าต่อแรงดันเบรกดาวน์ (FEM Simulation)', url: 'https://moodle.rmutl.ac.th/mod/assign/view.php?id=11866' },

@@ -19,6 +19,10 @@
       <div class="sidebar-scroll">
         <div class="nav-group-label" style="padding-top:2px;">เลือกใบงานปฏิบัติการ</div>
         <div class="sidebar-lab-tabs">
+          <button type="button" class="side-lab-tab" data-switch-lab="lab0" style="border-color:#dc2626;">
+            <span>LAB 0</span>
+            <small>Safety</small>
+          </button>
           <button type="button" class="side-lab-tab active" data-switch-lab="lab1">
             <span>แลป 1</span>
             <small>สร้างและวัด AC</small>
@@ -82,6 +86,13 @@
         </div>
 
         <div class="nav-group-label" id="tocGroupTitle">สารบัญใบงานที่ 1</div>
+        <ul class="section-nav" id="tocLab0" style="display:none;">
+          <li><a href="#l0-sec-theory"><span class="nav-dot">1</span>อันตราย Interlock &amp; Earthing</a></li>
+          <li><a href="#l0-sec-energy"><span class="nav-dot">⚡</span>พลังงานสะสม &amp; สถานการณ์ผิดปกติ</a></li>
+          <li><a href="#l0-sec-risk"><span class="nav-dot">2</span>ประเมินความเสี่ยงก่อนปฏิบัติงาน</a></li>
+          <li><a href="#l0-sec-quiz"><span class="nav-dot">3</span>แบบทดสอบก่อนเข้าปฏิบัติการ (8/8)</a></li>
+          <li><a href="#l0-sec-signoff"><span class="nav-dot">✓</span>ยืนยันความพร้อมโดยผู้ควบคุม</a></li>
+        </ul>
         <ul class="section-nav" id="tocLab1">
           <li><a href="#sec-student" class="active"><span class="nav-dot" id="dot_student">0</span>ข้อมูลผู้ทำการทดลอง</a></li>
           <li><a href="#sec-intro"><span class="nav-dot">1</span>วัตถุประสงค์และบทนำ</a></li>
@@ -238,6 +249,7 @@
         <div class="topbar-left">
           <button type="button" class="menu-toggle" id="btnMenuToggle" aria-label="เปิดเมนู">☰</button>
           <div class="topbar-lab-switch" role="tablist" aria-label="สลับใบงาน">
+            <button type="button" class="top-lab-btn" data-switch-lab="lab0" style="color:#b91c1c;font-weight:800;">0</button>
             <button type="button" class="top-lab-btn active" data-switch-lab="lab1">1</button>
             <button type="button" class="top-lab-btn" data-switch-lab="lab2">2</button>
             <button type="button" class="top-lab-btn" data-switch-lab="lab3">3</button>
@@ -293,6 +305,129 @@
       </header>
 
       <main class="workspace">
+        <!-- ==================== LAB 0 VIEW (HIGH VOLTAGE LABORATORY SAFETY) ==================== -->
+        <div class="lab-view" id="lab0View" style="display:none;">
+          <section class="hero-card" style="background:linear-gradient(135deg,#7f1d1d 0%,#1e293b 55%,#0f172a 100%);">
+            <div class="hero-eyebrow" style="color:#fecaca;">ENGEE 121 • LAB 0 (Mandatory Pre-Lab Safety) • Rev. 2025</div>
+            <h1>ความปลอดภัยในห้องปฏิบัติการไฟฟ้าแรงสูง</h1>
+            <p class="hero-subtitle">High Voltage Laboratory Safety — ต้องผ่านการประเมินความเสี่ยงและแบบทดสอบครบทุกข้อ (8/8) พร้อมผู้ควบคุมยืนยันก่อนเข้าปฏิบัติการจริง</p>
+            <div class="hero-meta">
+              <span class="meta-pill">ผู้ควบคุม: <strong>ผศ.ดร.ประกาศิต ศรีทะแก้ว</strong></span>
+              <span class="meta-pill">เกณฑ์ผ่าน: <strong>100% (8 / 8 ข้อ) + ยืนยันโดยผู้ควบคุม</strong></span>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l0-sec-theory">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num" style="background:#dc2626;">1</span><div><h2>หลักความปลอดภัยไฟฟ้าแรงสูง 4 ด้าน</h2></div></div></div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+                <div class="theory-box" style="border-left:4px solid #ef4444;">
+                  <h3>⚡ อันตรายจากแรงดันสูง &amp; พลังงานสะสม</h3>
+                  <p style="font-size:13px;">กระแส 50 Hz ตั้งแต่ <strong>50–100 mA</strong> ทำให้หัวใจเต้นพลิ้ว (VF) และตัวเก็บประจุเก็บพลังงาน <strong>W<sub>e</sub> = &frac12;CU&sup2;</strong> ที่อันตรายถึงชีวิตแม้ปิดสวิตช์แล้ว</p>
+                </div>
+                <div class="theory-box" style="border-left:4px solid #eab308;">
+                  <h3>🔒 Safety Interlock System</h3>
+                  <p style="font-size:13px;">สวิตช์ประตูกรงและไม้กราวด์ตัดไฟอัตโนมัติเมื่อเปิดประตูหรือยังไม่ได้เก็บไม้กราวด์ <strong>ห้ามบายพาสระบบ Interlock โดยเด็ดขาด</strong></p>
+                </div>
+                <div class="theory-box" style="border-left:4px solid #22c55e;">
+                  <h3>⏚ Earthing &amp; Discharging</h3>
+                  <p style="font-size:13px;">หลังทดลองต้องลด Regulator เป็น 0 → ปิด HV Sec → HV Pri → Control/Main → <strong>ใช้ไม้กราวด์ (ESt.) คลายประจุก่อนเข้าพื้นที่ทุกครั้ง</strong></p>
+                </div>
+                <div class="theory-box" style="border-left:4px solid #38bdf8;">
+                  <h3>🚨 Emergency Response</h3>
+                  <p style="font-size:13px;">กดปุ่ม <strong>E-Stop</strong> ทันที ห้ามจับผู้ประสบเหตุขณะมีไฟ โทร <strong>1669</strong> ตรวจสอบความปลอดภัยและคลายประจุก่อนทำ CPR / ใช้ถังดับเพลิง CO₂</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- L0 INTERACTIVE ENERGY CALC + ABNORMAL SCENARIO SIMULATOR -->
+          <section class="lab-card sim-card no-print" id="l0-sec-energy">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="section-num" style="background:var(--gold-400);color:var(--navy-950);">⚡</span>
+                <div>
+                  <h2>เครื่องคำนวณพลังงานสะสม &amp; จำลองสถานการณ์ผิดปกติ</h2>
+                  <p class="card-sub">ฝึกการตัดสินใจเมื่อเกิดเหตุ Interlock ตัดไฟ, ประจุตกค้าง หรือเหตุฉุกเฉิน</p>
+                </div>
+              </div>
+              <span id="l0s_solvedCount" style="font-family:var(--font-mono);font-size:12px;color:#fde68a;">ผ่านแล้ว 0 / 4 สถานการณ์</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#07131a;border:1px solid #1e3a4c;border-radius:10px;padding:12px;margin-bottom:14px;align-items:end;">
+                <div><label style="font-size:11.5px;color:#93c5fd;">ค่าตัวเก็บประจุ C (nF)</label><input type="number" id="l0_capNf" class="input" value="25" min="1" max="500"></div>
+                <div><label style="font-size:11.5px;color:#93c5fd;">แรงดันชาร์จ U (kV)</label><input type="number" id="l0_voltKv" class="input" value="100" min="1" max="300"></div>
+                <div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 12px;">
+                  <div style="font-size:10.5px;color:#94a3b8;">พลังงานสะสม W<sub>e</sub> = &frac12;CU&sup2;</div>
+                  <div id="l0_energyOut" style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:#fde047;">125.0 J</div>
+                </div>
+                <div id="l0_energyWarn" style="font-size:12px;font-weight:700;padding-bottom:8px;">—</div>
+              </div>
+
+              <div class="fem-mode-tabs" style="margin-bottom:12px;flex-wrap:wrap;">
+                <button type="button" class="fem-mode-btn active" data-l0-sc="door_open">1. เปิดประตูขณะ HV ON</button>
+                <button type="button" class="fem-mode-btn" data-l0-sc="est_left">2. ลืมเก็บไม้กราวด์</button>
+                <button type="button" class="fem-mode-btn" data-l0-sc="residual_cap">3. ประจุตกค้างใน C</button>
+                <button type="button" class="fem-mode-btn" data-l0-sc="emergency">4. เหตุฉุกเฉิน / ช็อต</button>
+              </div>
+
+              <div style="background:#07131a;border:1px solid #1e3a4c;border-radius:10px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+                  <div>
+                    <span id="l0s_badge" style="display:inline-block;padding:2px 8px;border-radius:999px;background:#7f1d1d;color:#fecaca;font-size:10.5px;font-weight:700;margin-right:8px;">INTERLOCK</span>
+                    <strong id="l0s_title" style="color:#f8fafc;font-size:15px;">1. เปิดประตูกรงทดลองขณะจ่ายไฟ HV ON</strong>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:#94a3b8;">
+                    <span style="display:inline-block;width:14px;height:14px;border-radius:50%;" id="l0s_lampGreen" title="HV OFF"></span> OFF
+                    <span style="display:inline-block;width:14px;height:14px;border-radius:50%;" id="l0s_lampYellow" title="INTERLOCK"></span> INTERLOCK
+                    <span style="display:inline-block;width:14px;height:14px;border-radius:50%;" id="l0s_lampRed" title="HV ON"></span> HV ON
+                  </div>
+                </div>
+                <p id="l0s_desc" style="color:#cbd5e1;font-size:13.5px;margin:0 0 12px;"></p>
+                <div id="l0s_options" style="display:flex;flex-direction:column;gap:8px;"></div>
+                <div id="l0s_feedback" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l0-sec-risk">
+            <div class="card-header">
+              <div class="card-title-wrap"><span class="section-num">2</span><div><h2>การประเมินความเสี่ยงก่อนปฏิบัติงาน (Pre-Lab Checklist)</h2><p class="card-sub">ต้องตรวจสอบครบทั้ง 8 ข้อก่อนเข้าปฏิบัติการ</p></div></div>
+              <button type="button" class="btn btn-sm no-print" id="l0_btnCheckAllRisk">ติ๊กครบทั้ง 8 ข้อ</button>
+            </div>
+            <div class="card-body"><ul class="checklist" id="l0_riskChecklist"></ul></div>
+          </section>
+
+          <section class="lab-card" id="l0-sec-quiz">
+            <div class="card-header">
+              <div class="card-title-wrap"><span class="section-num">3</span><div><h2>แบบทดสอบความปลอดภัยก่อนอนุญาตให้เข้าปฏิบัติการ</h2><p class="card-sub">ต้องตอบถูกครบทุกข้อ <strong>8 / 8 (100%)</strong></p></div></div>
+              <strong id="l0_quizScore" style="font-family:var(--font-mono);font-size:16px;color:var(--navy-900);">0 / 8 ข้อ</strong>
+            </div>
+            <div class="card-body">
+              <div id="l0_quizWrap"></div>
+            </div>
+          </section>
+
+          <section class="lab-card" id="l0-sec-signoff">
+            <div class="card-header"><div class="card-title-wrap"><span class="section-num">✓</span><div><h2>สถานะอนุญาตเข้าปฏิบัติการและยืนยันโดยผู้ควบคุม</h2></div></div></div>
+            <div class="card-body">
+              <div id="l0_gateBadge" style="padding:12px 14px;border-radius:10px;border:1.5px solid #fca5a5;background:#fef2f2;color:#991b1b;font-weight:700;font-size:13.5px;margin-bottom:14px;">
+                🔒 ยังไม่อนุญาตให้เข้าปฏิบัติการ
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;">
+                <div><label style="font-size:12px;font-weight:700;">ชื่อ-นามสกุล ผู้เข้าปฏิบัติการ</label><input type="text" id="l0_inName" class="input" placeholder="นาย/นางสาว ..."></div>
+                <div><label style="font-size:12px;font-weight:700;">รหัสนักศึกษา</label><input type="text" id="l0_inId" class="input" placeholder="67543210001-2"></div>
+                <div><label style="font-size:12px;font-weight:700;">หมู่เรียน / กลุ่ม</label><input type="text" id="l0_inSec" class="input" placeholder="วศ.บ.ไฟฟ้า 1/69"></div>
+                <div><label style="font-size:12px;font-weight:700;">ชื่อผู้ควบคุม / อาจารย์</label><input type="text" id="l0_inSup" class="input" value="ผศ.ดร.ประกาศิต ศรีทะแก้ว"></div>
+              </div>
+              <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);cursor:pointer;font-weight:700;color:var(--navy-900);">
+                <input type="checkbox" id="l0_chkSupervisor" disabled style="width:18px;height:18px;">
+                <span>ผู้ควบคุมห้องปฏิบัติการยืนยันความพร้อมและอนุญาตให้เข้าปฏิบัติการไฟฟ้าแรงสูงได้ (ปลดล็อกเมื่อผ่านครบ 8/8 และประเมินความเสี่ยงครบ 8/8)</span>
+              </label>
+            </div>
+          </section>
+        </div> <!-- /#lab0View -->
+
         <div class="lab-view" id="lab1View">
         <!-- Official Worksheet Hero Header -->
         <section class="worksheet-hero">
@@ -4410,7 +4545,10 @@
 
   <!-- Scripts -->
   <script src="js/hv-audio.js?v=13"></script>
-  <script src="js/lab1-data.js?v=33"></script>
+  <script src="js/lab0-data.js?v=38"></script>
+  <script src="js/lab0-sim.js?v=38"></script>
+  <script src="js/lab0-app.js?v=38"></script>
+  <script src="js/lab1-data.js?v=38"></script>
   <script src="js/chart.js?v=13"></script>
   <script src="js/simulator.js?v=13"></script>
   <script src="js/app.js?v=13"></script>
@@ -4455,7 +4593,7 @@
   <script src="js/lab14-app.js?v=36"></script>
   <script src="js/lab15-data.js?v=34"></script>
   <script src="js/lab15-sim.js?v=34"></script>
-  <script src="js/lab15-app.js?v=34"></script>
+  <script src="js/lab15-app.js?v=38"></script>
   <script src="js/volt-stepper.js?v=35"></script>
   <script src="js/gsheet-submit.js?v=34"></script>
   <script src="js/moodle-submit.js?v=34"></script>

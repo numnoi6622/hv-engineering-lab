@@ -14,6 +14,7 @@ window.HVLab.GSheetSubmit = (function () {
   const HISTORY_KEY = 'rmutl_engee121_submit_history';
 
   const STORAGE_KEYS = {
+    lab0: 'rmutl_engee121_lab0_v1',
     lab1: 'rmutl_engee121_lab1_v1',
     lab2: 'rmutl_engee121_lab2_v1',
     lab3: 'rmutl_engee121_lab3_v1',

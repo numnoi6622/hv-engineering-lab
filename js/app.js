@@ -786,9 +786,10 @@ window.HVLab.App = (function () {
       showToast('แทรกตัวเลขสรุปจากตาราง 6.1 ลงในช่องสรุปผลแล้ว');
     });
 
-    // Topbar buttons (route to active lab: lab1 - lab15)
+    // Topbar buttons (route to active lab: lab0 - lab15)
     document.getElementById('btnDemoData').addEventListener('click', () => {
-      if (window.HVLab.activeLab === 'lab15' && window.HVLab.Lab15App && window.HVLab.Lab15App.loadDemoData) window.HVLab.Lab15App.loadDemoData();
+      if (window.HVLab.activeLab === 'lab0' && window.HVLab.Lab0App && window.HVLab.Lab0App.loadDemoData) window.HVLab.Lab0App.loadDemoData();
+      else if (window.HVLab.activeLab === 'lab15' && window.HVLab.Lab15App && window.HVLab.Lab15App.loadDemoData) window.HVLab.Lab15App.loadDemoData();
       else if (window.HVLab.activeLab === 'lab14' && window.HVLab.Lab14App && window.HVLab.Lab14App.loadDemoData) window.HVLab.Lab14App.loadDemoData();
       else if (window.HVLab.activeLab === 'lab13' && window.HVLab.Lab13App && window.HVLab.Lab13App.loadDemoData) window.HVLab.Lab13App.loadDemoData();
       else if (window.HVLab.activeLab === 'lab12' && window.HVLab.Lab12App && window.HVLab.Lab12App.loadDemoData) window.HVLab.Lab12App.loadDemoData();
