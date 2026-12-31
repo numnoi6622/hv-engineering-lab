@@ -90,6 +90,7 @@
           <li><a href="#l0-sec-theory"><span class="nav-dot">1</span>อันตราย Interlock &amp; Earthing</a></li>
           <li><a href="#l0-sec-energy"><span class="nav-dot">⚡</span>พลังงานสะสม &amp; สถานการณ์ผิดปกติ</a></li>
           <li><a href="#l0-sec-risk"><span class="nav-dot">2</span>ประเมินความเสี่ยงก่อนปฏิบัติงาน</a></li>
+          <li><a href="#l0-sec-hra"><span class="nav-dot">⚠</span>HV Safety &amp; Risk Assessment</a></li>
           <li><a href="#l0-sec-quiz"><span class="nav-dot">3</span>แบบทดสอบก่อนเข้าปฏิบัติการ (8/8)</a></li>
           <li><a href="#l0-sec-signoff"><span class="nav-dot">✓</span>ยืนยันความพร้อมโดยผู้ควบคุม</a></li>
         </ul>
@@ -405,6 +406,75 @@
             </div>
             <div class="card-body">
               <div id="l0_quizWrap"></div>
+            </div>
+          </section>
+
+          <!-- L0 EXTENSION: HIGH VOLTAGE SAFETY & RISK ASSESSMENT (5 PILLARS + CASE STUDY) -->
+          <section class="lab-card" id="l0-sec-hra">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <span class="section-num" style="background:#b91c1c;">⚠</span>
+                <div>
+                  <h2>High Voltage Safety &amp; Risk Assessment</h2>
+                  <p class="card-sub">5 องค์ประกอบสำคัญ + กรณีศึกษาการตัดสินใจเชิงวิศวกรรมและจรรยาบรรณ</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm no-print" id="l0_hra_btnDemo">✨ เติมแนวคำตอบตัวอย่าง</button>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                <button type="button" class="btn btn-sm fem-mode-btn active" data-l0-hra-tab="hazard" style="color:var(--navy-900);border:1px solid var(--border);background:#e2e8f0;">1. Hazard ID</button>
+                <button type="button" class="btn btn-sm fem-mode-btn" data-l0-hra-tab="risk" style="color:var(--navy-900);border:1px solid var(--border);background:#f8fafc;">2. Risk Assessment</button>
+                <button type="button" class="btn btn-sm fem-mode-btn" data-l0-hra-tab="reg" style="color:var(--navy-900);border:1px solid var(--border);background:#f8fafc;">3. Safety Regulations</button>
+                <button type="button" class="btn btn-sm fem-mode-btn" data-l0-hra-tab="emergency" style="color:var(--navy-900);border:1px solid var(--border);background:#f8fafc;">4. Emergency Decision</button>
+                <button type="button" class="btn btn-sm fem-mode-btn" data-l0-hra-tab="ethics" style="color:var(--navy-900);border:1px solid var(--border);background:#f8fafc;">5. Engineering Ethics</button>
+              </div>
+              <div id="l0_hraPillarContent" style="padding:12px 14px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);border-left:4px solid #ef4444;margin-bottom:16px;"></div>
+
+              <div style="padding:12px 14px;border-radius:10px;background:#fff7ed;border:1.5px solid #fdba74;margin-bottom:14px;">
+                <strong style="color:#9a3412;display:block;margin-bottom:4px;">📋 สถานการณ์จำลอง (Case Study):</strong>
+                <p style="margin:0;font-size:13.5px;color:#7c2d12;line-height:1.6;">
+                  "เมื่อสิ้นสุดการทดลอง หน้าจอแสดงสถานะ <strong>HV OFF</strong> แต่ยังไม่มีหลักฐานยืนยันว่าพื้นที่และอุปกรณ์อยู่ในสภาพปลอดภัย สมาชิกในกลุ่มต้องการเข้าไปเปลี่ยนวงจร นักศึกษาจะตัดสินใจอย่างไร เพราะเหตุใด"
+                </p>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">1. อันตรายที่อาจเกิดขึ้น (Hazard Identification)</label>
+                  <textarea id="l0_hra_q1" class="textarea" rows="2" placeholder="ระบุอันตราย เช่น ประจุตกค้างในตัวเก็บประจุ..."></textarea>
+                </div>
+                <div>
+                  <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">2. ผู้ที่อาจได้รับผลกระทบ (Who might be harmed?)</label>
+                  <textarea id="l0_hra_q2" class="textarea" rows="2" placeholder="ระบุบุคคลที่อยู่ในความเสี่ยง..."></textarea>
+                </div>
+                <div style="display:grid;grid-template-columns:220px 1fr;gap:10px;align-items:start;">
+                  <div>
+                    <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">3. ระดับความเสี่ยง</label>
+                    <select id="l0_hra_riskLevel" class="select" style="width:100%;">
+                      <option value="ต่ำ (Low)">ต่ำ (Low)</option>
+                      <option value="ปานกลาง (Medium)">ปานกลาง (Medium)</option>
+                      <option value="สูง (High)">สูง (High)</option>
+                      <option value="วิกฤติ (Critical)" selected>วิกฤติ (Critical)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">เหตุผลประกอบระดับความเสี่ยง</label>
+                    <textarea id="l0_hra_q3" class="textarea" rows="2" placeholder="อธิบายโอกาสและความรุนแรง..."></textarea>
+                  </div>
+                </div>
+                <div>
+                  <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">4. ข้อกำหนดด้านความปลอดภัยที่เกี่ยวข้อง (Safety Regulations)</label>
+                  <textarea id="l0_hra_q4" class="textarea" rows="2" placeholder="อ้างอิงขั้นตอนการตัดไฟ คลายประจุด้วย ESt. และ Interlock..."></textarea>
+                </div>
+                <div>
+                  <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">5. การตัดสินใจและเหตุผลทางวิศวกรรม (Decision &amp; Ethics)</label>
+                  <textarea id="l0_hra_q5" class="textarea" rows="2" placeholder="จะอนุญาตหรือห้ามเข้าพื้นที่ พร้อมเหตุผลทางวิศวกรรมและจรรยาบรรณ..."></textarea>
+                </div>
+                <div>
+                  <label style="display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--navy-900);">6. ผู้รับผิดชอบที่ต้องได้รับแจ้ง (Responsible Person to Notify)</label>
+                  <textarea id="l0_hra_q6" class="textarea" rows="2" placeholder="เช่น อาจารย์ผู้ควบคุมรายวิชา เจ้าหน้าที่ห้องปฏิบัติการ..."></textarea>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -4595,7 +4665,8 @@
   <script src="js/hv-audio.js?v=13"></script>
   <script src="js/lab0-data.js?v=38"></script>
   <script src="js/lab0-sim.js?v=38"></script>
-  <script src="js/lab0-app.js?v=38"></script>
+  <script src="js/lab0-app.js?v=43"></script>
+  <script src="js/lab0-hra.js?v=43"></script>
   <script src="js/lab1-data.js?v=38"></script>
   <script src="js/chart.js?v=13"></script>
   <script src="js/simulator.js?v=13"></script>
