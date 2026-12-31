@@ -40,7 +40,7 @@ window.HVLab.Lab8Sim = (function () {
     const tau1 = R1 * cEq;          // wavefront constant (s)
     const tau2 = R2 * (C1 + C2);    // wavetail constant (s)
 
-    const eta = C1 / (C1 + C2);
+    const etaIdeal = C1 / (C1 + C2);
     const storedJ = 0.5 * C1 * Math.pow(state.u0Kv * 1000, 2); // Joules
 
     // Sample waveform over 0 to 120 µs to find true peak, t30, t90, t50
@@ -56,7 +56,8 @@ window.HVLab.Lab8Sim = (function () {
       rawPts.push({ t, v: val });
     }
 
-    const peakKv = state.u0Kv * eta * rawMax;
+    const peakKv = state.u0Kv * etaIdeal * rawMax;
+    const etaWave = state.u0Kv > 0 ? Math.abs(peakKv) / state.u0Kv : 0;
     const pts = rawPts.map((p) => ({
       tUs: p.t * 1e6,
       vNorm: rawMax > 0 ? p.v / rawMax : 0,
@@ -83,7 +84,7 @@ window.HVLab.Lab8Sim = (function () {
     const tPrime = 0.3 * T1;                  // Virtual origin shift (µs)
     const T2 = t50 !== null ? Math.max(1, t50 - Math.max(0, (t30 || 0) - tPrime)) : 0;
 
-    return { pts, peakKv: peakKv * sign, eta, storedJ, t30, t90, t50, deltaT, T1, T2, tPrime };
+    return { pts, peakKv: peakKv * sign, etaIdeal, etaWave, rawMax, storedJ, t30, t90, t50, deltaT, T1, T2, tPrime };
   }
 
   function updateUI(sim) {
@@ -97,7 +98,9 @@ window.HVLab.Lab8Sim = (function () {
     set('l8s_t1Val', `${sim.T1.toFixed(2)} µs`);
     set('l8s_t2Val', `${sim.T2.toFixed(1)} µs`);
     set('l8s_peakVal', `${sim.peakKv.toFixed(1)} kV`);
-    set('l8s_etaVal', `${(sim.eta * 100).toFixed(1)} %`);
+    set('l8s_etaIdealVal', `${(sim.etaIdeal * 100).toFixed(2)} %`);
+    set('l8s_etaWaveVal', `${(sim.etaWave * 100).toFixed(2)} %`);
+    set('l8s_etaVal', `${(sim.etaWave * 100).toFixed(2)} %`);
     set('l8s_energyVal', `${sim.storedJ.toFixed(1)} J`);
 
     // Live SVG circuit labels

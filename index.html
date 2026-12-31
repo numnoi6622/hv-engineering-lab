@@ -2357,10 +2357,10 @@
                 <li><strong>ระยะอาร์กแห้ง / เปียก (Arcing distance):</strong> ระยะสั้นที่สุดผ่านอากาศและแนวเกิดอาร์ก</li>
               </ul>
 
-              <h3>3.2 ความคงทนแรงดันอิมพัลส์ (Impulse Withstand Voltage)</h3>
+              <h3>3.2 ความคงทนแรงดันอิมพัลส์ (Statistical Impulse Withstand Voltage)</h3>
               <div class="formula-box">
-                <div class="math-expr"><i>U</i><sub>W90%</sub> = <i>U</i><sub>50%</sub> (1 &minus; 3&sigma;) &approx; 0.96 <i>U</i><sub>50%</sub></div>
-                <div class="formula-note">เมื่อ &sigma; = 0.03 สำหรับการกระจายแบบปกติ (รูปคลื่นอิมพัลส์มาตรฐาน 1.2/50 &mu;s)</div>
+                <div class="math-expr"><i>U</i><sub>W90%</sub> = <i>U</i><sub>50%</sub> (1 &minus; 1.2816&sigma;) &approx; 0.9616 <i>U</i><sub>50%</sub></div>
+                <div class="formula-note">เมื่อใช้ส่วนเบี่ยงเบนมาตรฐานสัมพัทธ์ &sigma; = 0.03 (3%) ภายใต้การแจกแจงปกติ (Normal Distribution) จะได้ความน่าจะทนอยู่ได้ 90% (Flashover 10%) &bull; ส่วนค่าที่ <i>U</i><sub>50%</sub>(1 &minus; 3&sigma;) = 0.91 <i>U</i><sub>50%</sub> จะมีความน่าจะทนอยู่ได้ 99.865%</div>
               </div>
 
               <h3>3.4 การแปลงผันค่าแรงดันวาบไฟตามผิวสู่สภาวะมาตรฐาน (IEC vs ANSI)</h3>
@@ -3174,8 +3174,14 @@
                     <div class="fem-metric-box"><small>Peak</small><strong id="l8s_peakVal">—</strong></div>
                   </div>
                   <div class="fem-metrics" style="grid-template-columns:1fr 1fr;margin-top:6px;">
-                    <div class="fem-metric-box"><small>&eta; ประสิทธิภาพ</small><strong id="l8s_etaVal">—</strong></div>
-                    <div class="fem-metric-box"><small>พลังงาน W<sub>e</sub></small><strong id="l8s_energyVal">—</strong></div>
+                    <div class="fem-metric-box" title="Theoretical Efficiency = C1 / (C1 + C2)"><small>&eta;<sub>ideal</sub> (อุดมคติ C₁/(C₁+C₂))</small><strong id="l8s_etaIdealVal">—</strong></div>
+                    <div class="fem-metric-box" title="Waveform Efficiency = |Upeak| / U0"><small>&eta;<sub>wave</sub> (รูปคลื่น U<sub>peak</sub>/U₀)</small><strong id="l8s_etaWaveVal">—</strong></div>
+                  </div>
+                  <div class="fem-metrics" style="grid-template-columns:1fr;margin-top:6px;">
+                    <div class="fem-metric-box"><small>พลังงานสะสม W<sub>e</sub> = &frac12;C<sub>S</sub>U<sub>0</sub>&sup2;</small><strong id="l8s_energyVal">—</strong></div>
+                  </div>
+                  <div style="margin-top:6px;padding:7px 9px;background:#0b1f33;border:1px solid #1e3a5f;border-radius:7px;font-size:11.5px;color:#bfdbfe;line-height:1.45;">
+                    💡 <b>คำถามเชิงวิเคราะห์:</b> ทำไม <code>&eta;<sub>wave</sub> = U<sub>peak</sub>/U<sub>0</sub></code> จึงมีค่าต่ำกว่า <code>&eta;<sub>ideal</sub> = C<sub>1</sub>/(C<sub>1</sub>+C<sub>2</sub>)</code>? <br><span style="color:#93c5fd;">(ใบ้: พิจารณาการคายประจุผ่าน R<sub>E</sub> และความต้านทานหน่วง R<sub>D</sub> ระหว่างช่วงเวลาหน้าคลื่น)</span>
                   </div>
                   <div class="fem-status-pill" id="l8s_iecBadge">กำลังคำนวณ...</div>
                 </div>
@@ -3661,9 +3667,26 @@
                   <p style="margin-top:6px;"><strong>Impulse Ratio:</strong> <code>U_p / U_s &gt; 1</code> (ยกเว้นโคโรน่าเสถียรในสนามไม่สม่ำเสมอสูง)</p>
                 </div>
                 <div class="theory-box">
-                  <h3>การกระจายแบบ Gaussian (U<sub>0%</sub>, U<sub>50%</sub>, U<sub>100%</sub>)</h3>
-                  <p><code>U_0% = U_50% − 3σ</code> (1.5% Withstand / BIL)<br><code>U_100% = U_50% + 3σ</code> (98.5% Breakdown / Arrester)</p>
+                  <h3>การแจกแจงปกติ (Normal Distribution, ค่าเบี่ยงเบนมาตรฐาน s หน่วย kV)</h3>
+                  <div class="table-scroll" style="margin-top:6px;">
+                    <table class="std-table" style="font-size:12.5px;">
+                      <thead><tr><th>ตำแหน่ง</th><th style="text-align:center;">Flashover</th><th style="text-align:center;">Withstand</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>&mu; &minus; 3s</code></td><td style="text-align:center;">0.135%</td><td style="text-align:center;"><strong>99.865%</strong></td></tr>
+                        <tr><td><code>&mu; &minus; 1.2816s</code></td><td style="text-align:center;">10%</td><td style="text-align:center;"><strong>90% (U<sub>W90%</sub>)</strong></td></tr>
+                        <tr><td><code>&mu; (U<sub>50%</sub>)</code></td><td style="text-align:center;"><strong>50%</strong></td><td style="text-align:center;">50%</td></tr>
+                        <tr><td><code>&mu; + 1.2816s</code></td><td style="text-align:center;">90%</td><td style="text-align:center;">10%</td></tr>
+                        <tr><td><code>&mu; + 3s</code></td><td style="text-align:center;"><strong>99.865%</strong></td><td style="text-align:center;">0.135%</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
+              </div>
+              <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px;font-size:12.5px;"><strong style="color:#1e40af;">U<sub>50%</sub> (CFO)</strong><br>แรงดันยอดที่ทำให้เกิด Flashover 50% (Withstand 50%) ใช้หาค่ากลางทางสถิติของลูกถ้วย</div>
+                <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px;font-size:12.5px;"><strong style="color:#065f46;">Statistical Withstand (U<sub>W90%</sub>)</strong><br><code>U<sub>50%</sub>(1 &minus; 1.2816&sigma;)</code> แรงดันที่มีโอกาสทนอยู่ได้ 90% (Flashover 10%)</div>
+                <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;font-size:12.5px;"><strong style="color:#92400e;">BIL (Basic Impulse Level)</strong><br>พิกัดทนแรงดันอิมพัลส์มาตรฐานที่กำหนดให้ฉนวนอุปกรณ์ (เช่น หม้อแปลง 22 kV = 125 kV) ต้องทนได้</div>
+                <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px;font-size:12.5px;"><strong style="color:#991b1b;">Surge Arrester (U<sub>pl</sub>)</strong><br>ระดับแรงดันคงเหลือสูงสุดที่ Arrester จำกัด (Clamp) ไว้ได้ เพื่อป้องกันไม่ให้เกิน BIL ของอุปกรณ์</div>
               </div>
               <div style="margin-top:14px;background:#0b1220;border-radius:10px;border:1px solid var(--border);padding:8px;text-align:center;">
                 <img src="assets/images/lab11/fig11-setup.jpg" alt="ชุดทดสอบวาบไฟตามผิวด้วยแรงดันอิมพัลส์" style="max-width:100%;width:auto;height:auto;max-height:540px;object-fit:contain;border-radius:6px;display:inline-block;">
@@ -3701,9 +3724,9 @@
                   <div class="fem-ctrl-row"><label><span>แรงดันทดสอบ U</span><code id="l11s_uVal">100 kV</code></label><input type="range" id="l11s_uSlider" class="regulator-slider" min="80" max="125" step="1" value="100"></div>
                   <div class="fem-ctrl-row"><label><span>ค่าเบี่ยงเบนมาตรฐาน σ</span><code id="l11s_sigmaVal">3.0 %</code></label><input type="range" id="l11s_sigmaSlider" class="regulator-slider" min="2" max="6" step="0.5" value="3"></div>
                   <div class="fem-metrics">
-                    <div class="fem-metric-box"><small>U<sub>0%</sub> (−3σ)</small><strong id="l11s_u0Val">—</strong></div>
-                    <div class="fem-metric-box"><small>U<sub>50%</sub></small><strong id="l11s_u50Val">—</strong></div>
-                    <div class="fem-metric-box"><small>U<sub>100%</sub> (+3σ)</small><strong id="l11s_u100Val">—</strong></div>
+                    <div class="fem-metric-box" title="0.135% Flashover / 99.865% Withstand"><small>&mu;&minus;3s (FO 0.135%)</small><strong id="l11s_u0Val">—</strong></div>
+                    <div class="fem-metric-box" title="50% Flashover / 50% Withstand"><small>U<sub>50%</sub> (&mu;)</small><strong id="l11s_u50Val">—</strong></div>
+                    <div class="fem-metric-box" title="99.865% Flashover / 0.135% Withstand"><small>&mu;+3s (FO 99.865%)</small><strong id="l11s_u100Val">—</strong></div>
                   </div>
                   <div class="fem-metrics" style="grid-template-columns:1fr;margin-top:6px;">
                     <div class="fem-metric-box"><small>ความน่าจะเกิด Flashover ณ แรงดันนี้ P(U)</small><strong id="l11s_pVal">—</strong></div>
@@ -4410,7 +4433,7 @@
   <script src="js/lab7-sim.js?v=20"></script>
   <script src="js/lab7-app.js?v=20"></script>
   <script src="js/lab8-data.js?v=22"></script>
-  <script src="js/lab8-sim.js?v=22"></script>
+  <script src="js/lab8-sim.js?v=37"></script>
   <script src="js/lab8-app.js?v=22"></script>
   <script src="js/lab9-data.js?v=22"></script>
   <script src="js/lab9-sim.js?v=22"></script>
